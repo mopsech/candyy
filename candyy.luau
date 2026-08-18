@@ -347,10 +347,6 @@ MiscFrame.ZIndex = 102
 
 local TweenService = game:GetService("TweenService")
 
--- ============================================================
--- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ UI
--- ============================================================
-
 local function CreateToggle(parent, text, yPosition)
     local toggleFrame = Instance.new("Frame")
     toggleFrame.Parent = parent
@@ -851,390 +847,65 @@ local function CreateInput(parent, text, yPosition)
     return 65
 end
 
--- ============================================================
--- ESP И GRAB GUN ФУНКЦИИ
--- ============================================================
+-- ==================== VISUALS СТРАНИЦА С ЦВЕТАМИ ====================
+local yPos = 10
+yPos = yPos + CreateToggle(VisualsFrame, "ESP Players", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Sheriff Color", yPos, Color3.fromRGB(0, 255, 0))
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Murderer Color", yPos, Color3.fromRGB(255, 0, 0))
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Innocent Color", yPos, Color3.fromRGB(0, 150, 255))
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Traitor Color", yPos, Color3.fromRGB(255, 0, 200))
+yPos = yPos + CreateToggle(VisualsFrame, "ESP Items", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Gun Color", yPos, Color3.fromRGB(255, 200, 50))
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Knife Color", yPos, Color3.fromRGB(200, 200, 200))
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Ammo Color", yPos, Color3.fromRGB(255, 150, 0))
+yPos = yPos + CreateSlider(VisualsFrame, "ESP Distance", yPos, 0, 500, 100)
+yPos = yPos + CreateToggle(VisualsFrame, "Chams", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Chams Color", yPos, Color3.fromRGB(0, 255, 255))
+yPos = yPos + CreateToggle(VisualsFrame, "Traces", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Traces Color", yPos, Color3.fromRGB(255, 255, 0))
+yPos = yPos + CreateSlider(VisualsFrame, "Trace Length", yPos, 10, 200, 80)
+yPos = yPos + CreateToggle(VisualsFrame, "Glow", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Glow Color", yPos, Color3.fromRGB(100, 150, 255))
+yPos = yPos + CreateSlider(VisualsFrame, "Glow Size", yPos, 5, 50, 15)
+yPos = yPos + CreateToggle(VisualsFrame, "Aura", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Aura Color", yPos, Color3.fromRGB(255, 100, 255))
+yPos = yPos + CreateSlider(VisualsFrame, "Aura Size", yPos, 5, 30, 10)
+yPos = yPos + CreateToggle(VisualsFrame, "FOV Circle", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "FOV Circle Color", yPos, Color3.fromRGB(255, 255, 255))
+yPos = yPos + CreateSlider(VisualsFrame, "FOV Size", yPos, 50, 200, 90)
+yPos = yPos + CreateToggle(VisualsFrame, "Hitbox", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Hitbox Color", yPos, Color3.fromRGB(255, 0, 0))
+yPos = yPos + CreateToggle(VisualsFrame, "Skeleton", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Skeleton Color", yPos, Color3.fromRGB(255, 255, 255))
+yPos = yPos + CreateToggle(VisualsFrame, "Head Dot", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Head Dot Color", yPos, Color3.fromRGB(255, 50, 50))
+yPos = yPos + CreateSlider(VisualsFrame, "Head Dot Size", yPos, 1, 10, 3)
+yPos = yPos + CreateToggle(VisualsFrame, "Name ESP", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Name Color", yPos, Color3.fromRGB(255, 255, 255))
+yPos = yPos + CreateToggle(VisualsFrame, "Health Bar", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Health Color", yPos, Color3.fromRGB(0, 255, 0))
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Health Low Color", yPos, Color3.fromRGB(255, 0, 0))
+yPos = yPos + CreateToggle(VisualsFrame, "Box ESP", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Box Color", yPos, Color3.fromRGB(100, 150, 255))
+yPos = yPos + CreateToggle(VisualsFrame, "Corner Box", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Corner Box Color", yPos, Color3.fromRGB(0, 255, 0))
+yPos = yPos + CreateToggle(VisualsFrame, "2D Box", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "2D Box Color", yPos, Color3.fromRGB(255, 200, 0))
+yPos = yPos + CreateToggle(VisualsFrame, "Tracers", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Tracers Color", yPos, Color3.fromRGB(100, 255, 100))
+yPos = yPos + CreateToggle(VisualsFrame, "Line ESP", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Line Color", yPos, Color3.fromRGB(200, 200, 255))
+yPos = yPos + CreateToggle(VisualsFrame, "Distance ESP", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Distance Color", yPos, Color3.fromRGB(255, 255, 200))
+yPos = yPos + CreateToggle(VisualsFrame, "Weapon ESP", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Weapon Color", yPos, Color3.fromRGB(255, 100, 100))
+yPos = yPos + CreateToggle(VisualsFrame, "Direction Indicator", yPos)
+yPos, _, _ = CreateColorPicker(VisualsFrame, "Direction Color", yPos, Color3.fromRGB(100, 200, 255))
 
-local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local LocalPlayer = Players.LocalPlayer
-local RunService = game:GetService("RunService")
-local Lighting = game:GetService("Lighting")
+ContentFrame.CanvasSize = UDim2.new(0, 0, 0, yPos + 10)
 
-local roles = {}
-local Murder = nil
-local Sheriff = nil
-local Hero = nil
-local grabbingGun = false
-
--- Функция создания подсветки
-local function applyHighlight(player, color)
-    local character = player.Character
-    if not character then return end
-    
-    local highlight = character:FindFirstChild("CandyZone_ESP") or character:FindFirstChild("Highlight")
-    if not highlight then
-        highlight = Instance.new("Highlight")
-        highlight.Name = "CandyZone_ESP"
-        highlight.FillColor = color
-        highlight.OutlineColor = color
-        highlight.FillTransparency = 0.5
-        highlight.OutlineTransparency = 0
-        highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-        highlight.Parent = character
-    else
-        highlight.FillColor = color
-        highlight.OutlineColor = color
-        highlight.FillTransparency = 0.5
-        highlight.OutlineTransparency = 0
-        highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-    end
-end
-
-local function removeHighlight(player)
-    local character = player.Character
-    if character then
-        local highlight = character:FindFirstChild("CandyZone_ESP") or character:FindFirstChild("Highlight")
-        if highlight then highlight:Destroy() end
-    end
-end
-
-local function IsAlive(player)
-    local data = roles and roles[player.Name]
-    if data then
-        return not data.Killed and not data.Dead
-    end
-    local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-    return hum and hum.Health > 0
-end
-
-local function getServerRoles()
-    local success, serverRoles = pcall(function()
-        local remote = ReplicatedStorage:FindFirstChild("GetPlayerData", true)
-        if remote then
-            return remote:InvokeServer()
-        end
-        return nil
-    end)
-    return success and serverRoles
-end
-
-local function findRolesFromInventory()
-    local tempMurder, tempSheriff, tempHero = nil, nil, nil
-    
-    for _, player in ipairs(Players:GetPlayers()) do
-        if player ~= LocalPlayer then
-            local character = player.Character
-            if character then
-                local bp = player:FindFirstChild("Backpack")
-                local hasKnife = (character:FindFirstChild("Knife")) or (bp and bp:FindFirstChild("Knife"))
-                local hasGun = (character:FindFirstChild("Gun") or character:FindFirstChild("Revolver")) or (bp and (bp:FindFirstChild("Gun") or bp:FindFirstChild("Revolver")))
-                
-                if hasKnife and not tempMurder then
-                    tempMurder = player.Name
-                elseif hasGun and not tempSheriff and player.Name ~= tempMurder then
-                    tempSheriff = player.Name
-                elseif not hasKnife and not hasGun and IsAlive(player) and player.Name ~= tempMurder and player.Name ~= tempSheriff then
-                    if not tempHero then
-                        tempHero = player.Name
-                    end
-                end
-            end
-        end
-    end
-    
-    return tempMurder, tempSheriff, tempHero
-end
-
-local function isToggleOn(parent, labelText)
-    for _, child in ipairs(parent:GetChildren()) do
-        if child:IsA("Frame") then
-            local label = child:FindFirstChildOfClass("TextLabel")
-            if label and label.Text == labelText then
-                local switchBg = child:FindFirstChildOfClass("Frame")
-                if switchBg then
-                    local circle = switchBg:FindFirstChild("Frame")
-                    if circle then
-                        return circle.Position.X.Offset > 10
-                    end
-                end
-            end
-        end
-    end
-    return false
-end
-
-local function updateESP()
-    -- Получаем роли с сервера
-    local serverRoles = getServerRoles()
-    
-    local tempMurder, tempSheriff, tempHero = nil, nil, nil
-    
-    if serverRoles then
-        roles = serverRoles
-        for name, data in pairs(roles) do
-            if data.Role == "Murderer" then
-                tempMurder = name
-            elseif data.Role == "Sheriff" then
-                tempSheriff = name
-            elseif data.Role == "Hero" then
-                tempHero = name
-            end
-        end
-    else
-        tempMurder, tempSheriff, tempHero = findRolesFromInventory()
-    end
-
-    Murder = tempMurder
-    Sheriff = tempSheriff
-    Hero = tempHero
-    
-    -- Получаем состояние тогглов
-    local espMurderer = isToggleOn(VisualsFrame, "ESP Murderer")
-    local espSheriff = isToggleOn(VisualsFrame, "ESP Sheriff")
-    local espHero = isToggleOn(VisualsFrame, "ESP Hero")
-    local espInnocent = isToggleOn(VisualsFrame, "ESP Innocent")
-    
-    for _, player in ipairs(Players:GetPlayers()) do
-        if player ~= LocalPlayer then
-            local character = player.Character
-            if character then
-                local isM, isS, isH = false, false, false
-                local alive = IsAlive(player)
-                
-                local bp = player:FindFirstChild("Backpack")
-                local hasKnife = (character:FindFirstChild("Knife")) or (bp and bp:FindFirstChild("Knife"))
-                local hasGun = (character:FindFirstChild("Gun") or character:FindFirstChild("Revolver")) or (bp and (bp:FindFirstChild("Gun") or bp:FindFirstChild("Revolver")))
-
-                if player.Name == Murder or hasKnife then
-                    isM = true
-                elseif player.Name == Sheriff or (hasGun and not isM) then
-                    isS = true
-                elseif player.Name == Hero then
-                    isH = true
-                end
-                
-                local inLobby = false
-                local hrp = character:FindFirstChild("HumanoidRootPart")
-                if hrp then
-                    local distToLobby = (hrp.Position - Vector3.new(6.0, 505.2, -35.0)).Magnitude
-                    if distToLobby < 150 then
-                        inLobby = true
-                    end
-                end
-                
-                local espEnabled = false
-                local renderColor = Color3.fromRGB(0, 255, 0)
-                
-                if not alive or inLobby then
-                    espEnabled = espMurderer or espSheriff or espInnocent or espHero
-                    renderColor = Color3.fromRGB(150, 150, 150)
-                else
-                    if isM then
-                        espEnabled = espMurderer
-                        renderColor = Color3.fromRGB(255, 0, 0)
-                    elseif isS then
-                        espEnabled = espSheriff
-                        renderColor = Color3.fromRGB(0, 0, 255)
-                    elseif isH then
-                        espEnabled = espHero
-                        renderColor = Color3.fromRGB(255, 250, 0)
-                    else
-                        espEnabled = espInnocent
-                        renderColor = Color3.fromRGB(0, 255, 0)
-                    end
-                end
-                
-                if espEnabled then
-                    applyHighlight(player, renderColor)
-                else
-                    removeHighlight(player)
-                end
-            end
-        end
-    end
-end
-
-local function grabGun()
-    if grabbingGun then return end
-    if not IsAlive(LocalPlayer) then return end
-    
-    local char = LocalPlayer.Character
-    local hrp = char and char:FindFirstChild("HumanoidRootPart")
-    if not char or not hrp then return end
-    
-    local bp = LocalPlayer:FindFirstChild("Backpack")
-    local isMurderer = (char:FindFirstChild("Knife")) or (bp and bp:FindFirstChild("Knife")) or (Murder and LocalPlayer.Name == Murder)
-    if isMurderer then return end
-    
-    local function hasGun()
-        local currentBp = LocalPlayer:FindFirstChild("Backpack")
-        return (char:FindFirstChild("Gun") or char:FindFirstChild("Revolver")) or (currentBp and (currentBp:FindFirstChild("Gun") or currentBp:FindFirstChild("Revolver")))
-    end
-    if hasGun() then return end
-    
-    local gunDrop = workspace:FindFirstChild("GunDrop", true) or workspace:FindFirstChild("DroppedGun", true)
-    local handle = gunDrop and (gunDrop:FindFirstChild("Handle", true) or gunDrop:FindFirstChildOfClass("Part", true) or gunDrop)
-    if not handle then return end
-    
-    grabbingGun = true
-    
-    local originalCFrame = hrp.CFrame
-    local targetCFrame = handle:IsA("Model") and handle:GetPivot() or handle.CFrame
-    hrp.CFrame = targetCFrame * CFrame.new(0, -1, 0)
-    
-    if firetouchinterest then
-        pcall(function()
-            firetouchinterest(hrp, handle, 0)
-            task.wait(0.02)
-            firetouchinterest(hrp, handle, 1)
-        end)
-    end
-    
-    task.wait(0.15)
-    
-    if IsAlive(LocalPlayer) then
-        hrp.CFrame = originalCFrame
-    end
-    
-    grabbingGun = false
-end
-
--- ============================================================
--- ПОСТРОЕНИЕ UI - VISUALS
--- ============================================================
-
-local visualsYPos = 10
-
--- ESP Toggles
-visualsYPos = visualsYPos + CreateToggle(VisualsFrame, "ESP Murderer", visualsYPos)
-visualsYPos = visualsYPos + CreateToggle(VisualsFrame, "ESP Sheriff", visualsYPos)
-visualsYPos = visualsYPos + CreateToggle(VisualsFrame, "ESP Hero", visualsYPos)
-visualsYPos = visualsYPos + CreateToggle(VisualsFrame, "ESP Innocent", visualsYPos)
-
--- Разделитель
-local sep1 = Instance.new("Frame")
-sep1.Parent = VisualsFrame
-sep1.BackgroundColor3 = Color3.fromRGB(60, 100, 200)
-sep1.BackgroundTransparency = 0.5
-sep1.Position = UDim2.new(0.05, 0, 0, visualsYPos)
-sep1.Size = UDim2.new(0.9, 0, 0, 1.5)
-sep1.ZIndex = 103
-visualsYPos = visualsYPos + 15
-
--- Color Pickers
-visualsYPos, _, _ = CreateColorPicker(VisualsFrame, "Murderer Color", visualsYPos, Color3.fromRGB(255, 0, 0))
-visualsYPos, _, _ = CreateColorPicker(VisualsFrame, "Sheriff Color", visualsYPos, Color3.fromRGB(0, 0, 255))
-visualsYPos, _, _ = CreateColorPicker(VisualsFrame, "Hero Color", visualsYPos, Color3.fromRGB(255, 250, 0))
-visualsYPos, _, _ = CreateColorPicker(VisualsFrame, "Innocent Color", visualsYPos, Color3.fromRGB(0, 255, 0))
-
--- Разделитель
-local sep2 = Instance.new("Frame")
-sep2.Parent = VisualsFrame
-sep2.BackgroundColor3 = Color3.fromRGB(60, 100, 200)
-sep2.BackgroundTransparency = 0.5
-sep2.Position = UDim2.new(0.05, 0, 0, visualsYPos)
-sep2.Size = UDim2.new(0.9, 0, 0, 1.5)
-sep2.ZIndex = 103
-visualsYPos = visualsYPos + 15
-
-visualsYPos = visualsYPos + CreateToggle(VisualsFrame, "ESP Items", visualsYPos)
-visualsYPos = visualsYPos + CreateToggle(VisualsFrame, "ESP Boxes", visualsYPos)
-
-VisualsFrame.CanvasSize = UDim2.new(0, 0, 0, visualsYPos + 20)
-
--- ============================================================
--- ПОСТРОЕНИЕ UI - COMBAT (с Grab Gun)
--- ============================================================
-
+-- ==================== COMBAT СТРАНИЦА ====================
 local combatYPos = 10
-
--- Кнопка Grab Gun
-local grabGunFrame = Instance.new("Frame")
-grabGunFrame.Parent = CombatFrame
-grabGunFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
-grabGunFrame.Position = UDim2.new(0, 0, 0, combatYPos)
-grabGunFrame.Size = UDim2.new(1, 0, 0, 50)
-grabGunFrame.ZIndex = 103
-
-local grabGunCorner = Instance.new("UICorner")
-grabGunCorner.CornerRadius = UDim.new(0, 8)
-grabGunCorner.Parent = grabGunFrame
-
-local grabGunLabel = Instance.new("TextLabel")
-grabGunLabel.Parent = grabGunFrame
-grabGunLabel.BackgroundTransparency = 1
-grabGunLabel.Position = UDim2.new(0, 15, 0, 0)
-grabGunLabel.Size = UDim2.new(1, -30, 0, 50)
-grabGunLabel.Font = Enum.Font.Code
-grabGunLabel.Text = "🔫 Grab Gun"
-grabGunLabel.TextColor3 = Color3.fromRGB(80, 140, 255)
-grabGunLabel.TextSize = 16
-grabGunLabel.TextXAlignment = Enum.TextXAlignment.Center
-grabGunLabel.ZIndex = 104
-
-local grabGunButton = Instance.new("TextButton")
-grabGunButton.Parent = grabGunFrame
-grabGunButton.Size = UDim2.new(1, 0, 1, 0)
-grabGunButton.BackgroundTransparency = 1
-grabGunButton.Text = ""
-grabGunButton.ZIndex = 105
-
-local grabGunStroke = Instance.new("UIStroke")
-grabGunStroke.Parent = grabGunFrame
-grabGunStroke.Color = Color3.fromRGB(60, 100, 200)
-grabGunStroke.Thickness = 1.5
-grabGunStroke.Transparency = 0.6
-
-grabGunButton.MouseEnter:Connect(function()
-    TweenService:Create(grabGunStroke, TweenInfo.new(0.15), {
-        Thickness = 2.5,
-        Transparency = 0.2,
-        Color = Color3.fromRGB(100, 150, 255)
-    }):Play()
-    TweenService:Create(grabGunFrame, TweenInfo.new(0.15), {
-        BackgroundColor3 = Color3.fromRGB(30, 30, 38)
-    }):Play()
-end)
-
-grabGunButton.MouseLeave:Connect(function()
-    TweenService:Create(grabGunStroke, TweenInfo.new(0.15), {
-        Thickness = 1.5,
-        Transparency = 0.6,
-        Color = Color3.fromRGB(60, 100, 200)
-    }):Play()
-    TweenService:Create(grabGunFrame, TweenInfo.new(0.15), {
-        BackgroundColor3 = Color3.fromRGB(25, 25, 30)
-    }):Play()
-end)
-
-grabGunButton.MouseButton1Click:Connect(function()
-    TweenService:Create(grabGunFrame, TweenInfo.new(0.1), {
-        Size = UDim2.new(1, 0, 0, 45)
-    }):Play()
-    task.wait(0.1)
-    TweenService:Create(grabGunFrame, TweenInfo.new(0.1), {
-        Size = UDim2.new(1, 0, 0, 50)
-    }):Play()
-    
-    task.spawn(function()
-        grabGun()
-    end)
-end)
-
-combatYPos = combatYPos + 55
-
--- Разделитель
-local combatSep = Instance.new("Frame")
-combatSep.Parent = CombatFrame
-combatSep.BackgroundColor3 = Color3.fromRGB(60, 100, 200)
-combatSep.BackgroundTransparency = 0.5
-combatSep.Position = UDim2.new(0.05, 0, 0, combatYPos)
-combatSep.Size = UDim2.new(0.9, 0, 0, 1.5)
-combatSep.ZIndex = 103
-combatYPos = combatYPos + 15
-
--- Остальные Combat настройки
 combatYPos = combatYPos + CreateToggle(CombatFrame, "Silent Aim", combatYPos)
 combatYPos = combatYPos + CreateToggle(CombatFrame, "Aimbot", combatYPos)
 combatYPos = combatYPos + CreateSlider(CombatFrame, "Aimbot FOV", combatYPos, 10, 180, 60)
@@ -1247,12 +918,7 @@ combatYPos, _, _ = CreateColorPicker(CombatFrame, "Lock On Color", combatYPos, C
 combatYPos = combatYPos + CreateToggle(CombatFrame, "Crosshair", combatYPos)
 combatYPos, _, _ = CreateColorPicker(CombatFrame, "Crosshair Color", combatYPos, Color3.fromRGB(0, 255, 0))
 
-CombatFrame.CanvasSize = UDim2.new(0, 0, 0, combatYPos + 20)
-
--- ============================================================
--- ПОСТРОЕНИЕ UI - RAGE
--- ============================================================
-
+-- ==================== RAGE СТРАНИЦА ====================
 local rageYPos = 10
 rageYPos = rageYPos + CreateToggle(RageFrame, "Rage Mode", rageYPos)
 rageYPos = rageYPos + CreateToggle(RageFrame, "Auto Parry", rageYPos)
@@ -1267,12 +933,7 @@ rageYPos = rageYPos + CreateToggle(RageFrame, "Auto Dodge", rageYPos)
 rageYPos, _, _ = CreateColorPicker(RageFrame, "Dodge Color", rageYPos, Color3.fromRGB(255, 200, 0))
 rageYPos = rageYPos + CreateInput(RageFrame, "Target Player", rageYPos)
 
-RageFrame.CanvasSize = UDim2.new(0, 0, 0, rageYPos + 20)
-
--- ============================================================
--- ПОСТРОЕНИЕ UI - MISC
--- ============================================================
-
+-- ==================== MISC СТРАНИЦА ====================
 local miscYPos = 10
 miscYPos = miscYPos + CreateToggle(MiscFrame, "Infinite Jump", miscYPos)
 miscYPos = miscYPos + CreateToggle(MiscFrame, "No Clip", miscYPos)
@@ -1283,23 +944,6 @@ miscYPos = miscYPos + CreateInput(MiscFrame, "Fly Speed", miscYPos)
 miscYPos, _, _ = CreateColorPicker(MiscFrame, "Fly Color", miscYPos, Color3.fromRGB(100, 200, 255))
 miscYPos = miscYPos + CreateToggle(MiscFrame, "Teleport", miscYPos)
 miscYPos, _, _ = CreateColorPicker(MiscFrame, "Teleport Color", miscYPos, Color3.fromRGB(200, 0, 255))
-
-MiscFrame.CanvasSize = UDim2.new(0, 0, 0, miscYPos + 20)
-
--- ============================================================
--- ЗАПУСК ESP ЦИКЛА
--- ============================================================
-
-task.spawn(function()
-    while true do
-        pcall(updateESP)
-        task.wait(0.15)
-    end
-end)
-
--- ============================================================
--- ОСТАЛЬНОЙ КОД (FPS, MENU, НАВИГАЦИЯ И Т.Д.)
--- ============================================================
 
 local RunService = game:GetService("RunService")
 local lastTime = tick()
@@ -1576,6 +1220,304 @@ TweenService:Create(PlayerImage, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.
     Size = UDim2.new(0, 100, 0, 100)
 }):Play()
 
+-- ============================================================
+-- ДОБАВЛЯЕМ ESP И GRAB GUN (НЕ ТРОГАЯ ОСТАЛЬНОЙ КОД)
+-- ============================================================
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+
+local roles = {}
+local Murder = nil
+local Sheriff = nil
+local Hero = nil
+local grabbingGun = false
+
+local function applyHighlight(player, color)
+    local character = player.Character
+    if not character then return end
+    
+    local highlight = character:FindFirstChild("CandyZone_ESP") or character:FindFirstChild("Highlight")
+    if not highlight then
+        highlight = Instance.new("Highlight")
+        highlight.Name = "CandyZone_ESP"
+        highlight.FillColor = color
+        highlight.OutlineColor = color
+        highlight.FillTransparency = 0.5
+        highlight.OutlineTransparency = 0
+        highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+        highlight.Parent = character
+    else
+        highlight.FillColor = color
+        highlight.OutlineColor = color
+        highlight.FillTransparency = 0.5
+        highlight.OutlineTransparency = 0
+        highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+    end
+end
+
+local function removeHighlight(player)
+    local character = player.Character
+    if character then
+        local highlight = character:FindFirstChild("CandyZone_ESP") or character:FindFirstChild("Highlight")
+        if highlight then highlight:Destroy() end
+    end
+end
+
+local function IsAlive(player)
+    local data = roles and roles[player.Name]
+    if data then
+        return not data.Killed and not data.Dead
+    end
+    local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+    return hum and hum.Health > 0
+end
+
+local function getServerRoles()
+    local success, serverRoles = pcall(function()
+        local remote = ReplicatedStorage:FindFirstChild("GetPlayerData", true)
+        if remote then
+            return remote:InvokeServer()
+        end
+        return nil
+    end)
+    return success and serverRoles
+end
+
+local function isToggleOn(parent, labelText)
+    for _, child in ipairs(parent:GetChildren()) do
+        if child:IsA("Frame") then
+            local label = child:FindFirstChildOfClass("TextLabel")
+            if label and label.Text == labelText then
+                local switchBg = child:FindFirstChildOfClass("Frame")
+                if switchBg then
+                    local circle = switchBg:FindFirstChild("Frame")
+                    if circle then
+                        return circle.Position.X.Offset > 10
+                    end
+                end
+            end
+        end
+    end
+    return false
+end
+
+local function updateESP()
+    local serverRoles = getServerRoles()
+    
+    if serverRoles then
+        roles = serverRoles
+        for name, data in pairs(roles) do
+            if data.Role == "Murderer" then
+                Murder = name
+            elseif data.Role == "Sheriff" then
+                Sheriff = name
+            elseif data.Role == "Hero" then
+                Hero = name
+            end
+        end
+    end
+    
+    local espMurderer = isToggleOn(VisualsFrame, "ESP Murderer")
+    local espSheriff = isToggleOn(VisualsFrame, "ESP Sheriff")
+    local espHero = isToggleOn(VisualsFrame, "ESP Hero")
+    local espInnocent = isToggleOn(VisualsFrame, "ESP Innocent")
+    
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LocalPlayer then
+            local character = player.Character
+            if character then
+                local isM, isS, isH = false, false, false
+                local alive = IsAlive(player)
+                
+                local bp = player:FindFirstChild("Backpack")
+                local hasKnife = (character:FindFirstChild("Knife")) or (bp and bp:FindFirstChild("Knife"))
+                local hasGun = (character:FindFirstChild("Gun") or character:FindFirstChild("Revolver")) or (bp and (bp:FindFirstChild("Gun") or bp:FindFirstChild("Revolver")))
+
+                if player.Name == Murder or hasKnife then
+                    isM = true
+                elseif player.Name == Sheriff or (hasGun and not isM) then
+                    isS = true
+                elseif player.Name == Hero then
+                    isH = true
+                end
+                
+                local inLobby = false
+                local hrp = character:FindFirstChild("HumanoidRootPart")
+                if hrp then
+                    local distToLobby = (hrp.Position - Vector3.new(6.0, 505.2, -35.0)).Magnitude
+                    if distToLobby < 150 then
+                        inLobby = true
+                    end
+                end
+                
+                local espEnabled = false
+                local renderColor = Color3.fromRGB(0, 255, 0)
+                
+                if not alive or inLobby then
+                    espEnabled = espMurderer or espSheriff or espInnocent or espHero
+                    renderColor = Color3.fromRGB(150, 150, 150)
+                else
+                    if isM then
+                        espEnabled = espMurderer
+                        renderColor = Color3.fromRGB(255, 0, 0)
+                    elseif isS then
+                        espEnabled = espSheriff
+                        renderColor = Color3.fromRGB(0, 0, 255)
+                    elseif isH then
+                        espEnabled = espHero
+                        renderColor = Color3.fromRGB(255, 250, 0)
+                    else
+                        espEnabled = espInnocent
+                        renderColor = Color3.fromRGB(0, 255, 0)
+                    end
+                end
+                
+                if espEnabled then
+                    applyHighlight(player, renderColor)
+                else
+                    removeHighlight(player)
+                end
+            end
+        end
+    end
+end
+
+local function grabGun()
+    if grabbingGun then return end
+    if not IsAlive(LocalPlayer) then return end
+    
+    local char = LocalPlayer.Character
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    if not char or not hrp then return end
+    
+    local bp = LocalPlayer:FindFirstChild("Backpack")
+    local isMurderer = (char:FindFirstChild("Knife")) or (bp and bp:FindFirstChild("Knife")) or (Murder and LocalPlayer.Name == Murder)
+    if isMurderer then return end
+    
+    local function hasGun()
+        local currentBp = LocalPlayer:FindFirstChild("Backpack")
+        return (char:FindFirstChild("Gun") or char:FindFirstChild("Revolver")) or (currentBp and (currentBp:FindFirstChild("Gun") or currentBp:FindFirstChild("Revolver")))
+    end
+    if hasGun() then return end
+    
+    local gunDrop = workspace:FindFirstChild("GunDrop", true) or workspace:FindFirstChild("DroppedGun", true)
+    local handle = gunDrop and (gunDrop:FindFirstChild("Handle", true) or gunDrop:FindFirstChildOfClass("Part", true) or gunDrop)
+    if not handle then return end
+    
+    grabbingGun = true
+    
+    local originalCFrame = hrp.CFrame
+    local targetCFrame = handle:IsA("Model") and handle:GetPivot() or handle.CFrame
+    hrp.CFrame = targetCFrame * CFrame.new(0, -1, 0)
+    
+    if firetouchinterest then
+        pcall(function()
+            firetouchinterest(hrp, handle, 0)
+            task.wait(0.02)
+            firetouchinterest(hrp, handle, 1)
+        end)
+    end
+    
+    task.wait(0.15)
+    
+    if IsAlive(LocalPlayer) then
+        hrp.CFrame = originalCFrame
+    end
+    
+    grabbingGun = false
+end
+
+-- Добавляем кнопку Grab Gun в Combat
+local grabGunFrame = Instance.new("Frame")
+grabGunFrame.Parent = CombatFrame
+grabGunFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+grabGunFrame.Position = UDim2.new(0, 0, 0, 0)
+grabGunFrame.Size = UDim2.new(1, 0, 0, 50)
+grabGunFrame.ZIndex = 103
+
+local grabGunCorner = Instance.new("UICorner")
+grabGunCorner.CornerRadius = UDim.new(0, 8)
+grabGunCorner.Parent = grabGunFrame
+
+local grabGunLabel = Instance.new("TextLabel")
+grabGunLabel.Parent = grabGunFrame
+grabGunLabel.BackgroundTransparency = 1
+grabGunLabel.Position = UDim2.new(0, 15, 0, 0)
+grabGunLabel.Size = UDim2.new(1, -30, 0, 50)
+grabGunLabel.Font = Enum.Font.Code
+grabGunLabel.Text = "🔫 Grab Gun"
+grabGunLabel.TextColor3 = Color3.fromRGB(80, 140, 255)
+grabGunLabel.TextSize = 16
+grabGunLabel.TextXAlignment = Enum.TextXAlignment.Center
+grabGunLabel.ZIndex = 104
+
+local grabGunButton = Instance.new("TextButton")
+grabGunButton.Parent = grabGunFrame
+grabGunButton.Size = UDim2.new(1, 0, 1, 0)
+grabGunButton.BackgroundTransparency = 1
+grabGunButton.Text = ""
+grabGunButton.ZIndex = 105
+
+local grabGunStroke = Instance.new("UIStroke")
+grabGunStroke.Parent = grabGunFrame
+grabGunStroke.Color = Color3.fromRGB(60, 100, 200)
+grabGunStroke.Thickness = 1.5
+grabGunStroke.Transparency = 0.6
+
+grabGunButton.MouseEnter:Connect(function()
+    TweenService:Create(grabGunStroke, TweenInfo.new(0.15), {
+        Thickness = 2.5,
+        Transparency = 0.2,
+        Color = Color3.fromRGB(100, 150, 255)
+    }):Play()
+    TweenService:Create(grabGunFrame, TweenInfo.new(0.15), {
+        BackgroundColor3 = Color3.fromRGB(30, 30, 38)
+    }):Play()
+end)
+
+grabGunButton.MouseLeave:Connect(function()
+    TweenService:Create(grabGunStroke, TweenInfo.new(0.15), {
+        Thickness = 1.5,
+        Transparency = 0.6,
+        Color = Color3.fromRGB(60, 100, 200)
+    }):Play()
+    TweenService:Create(grabGunFrame, TweenInfo.new(0.15), {
+        BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    }):Play()
+end)
+
+grabGunButton.MouseButton1Click:Connect(function()
+    TweenService:Create(grabGunFrame, TweenInfo.new(0.1), {
+        Size = UDim2.new(1, 0, 0, 45)
+    }):Play()
+    task.wait(0.1)
+    TweenService:Create(grabGunFrame, TweenInfo.new(0.1), {
+        Size = UDim2.new(1, 0, 0, 50)
+    }):Play()
+    task.spawn(grabGun)
+end)
+
+-- Добавляем ESP тогглы в Visuals
+local espYPos = 10
+espYPos = espYPos + CreateToggle(VisualsFrame, "ESP Murderer", espYPos)
+espYPos = espYPos + CreateToggle(VisualsFrame, "ESP Sheriff", espYPos)
+espYPos = espYPos + CreateToggle(VisualsFrame, "ESP Hero", espYPos)
+espYPos = espYPos + CreateToggle(VisualsFrame, "ESP Innocent", espYPos)
+
+-- Запускаем ESP цикл
+task.spawn(function()
+    while true do
+        pcall(updateESP)
+        task.wait(0.15)
+    end
+end)
+
+-- ============================================================
+-- ФИНАЛЬНЫЙ ПРИНТ
+-- ============================================================
+
 ScreenGui.Destroying:Connect(function()
     for _, conn in ipairs(connections) do
         pcall(conn.Disconnect, conn)
@@ -1586,4 +1528,4 @@ end)
 print("[CANDY ZONE] >> GUI loaded successfully")
 print("[CANDY ZONE] >> Game: " .. GetGameName())
 print("[CANDY ZONE] >> User: " .. game.Players.LocalPlayer.Name)
-print("[CANDY ZONE] >> ESP and Grab Gun integrated!")
+print("[CANDY ZONE] >> ESP and Grab Gun added!")
