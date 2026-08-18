@@ -8,13 +8,13 @@ local TitleLabel = Instance.new("TextLabel")
 local GameFrame = Instance.new("Frame")
 local GameLabel = Instance.new("TextLabel")
 
--- Защита от удаления
+local connections = {}
+
 ScreenGui.Parent = game:GetService("CoreGui")
 ScreenGui.Name = "CandyZoneExecutor"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
--- ==================== ОСНОВНОЙ КОНТЕЙНЕР ====================
 MainFrame.Name = "MainFrame"
 MainFrame.Parent = ScreenGui
 MainFrame.BackgroundTransparency = 1
@@ -22,7 +22,6 @@ MainFrame.Position = UDim2.new(0.5, 0, 0, 10)
 MainFrame.Size = UDim2.new(0, 280, 0, 40)
 MainFrame.AnchorPoint = Vector2.new(0.5, 0)
 
--- ==================== 1. FPS ПРЯМОУГОЛЬНИК (СЛЕВА) ====================
 FPSFrame.Name = "FPSFrame"
 FPSFrame.Parent = MainFrame
 FPSFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
@@ -52,7 +51,6 @@ FPSLabel.TextColor3 = Color3.fromRGB(80, 140, 255)
 FPSLabel.TextSize = 11
 FPSLabel.ZIndex = 3
 
--- ==================== 2. TITLE ПРЯМОУГОЛЬНИК (ЦЕНТР) ====================
 TitleFrame.Name = "TitleFrame"
 TitleFrame.Parent = MainFrame
 TitleFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
@@ -82,7 +80,6 @@ TitleLabel.TextColor3 = Color3.fromRGB(80, 140, 255)
 TitleLabel.TextSize = 13
 TitleLabel.ZIndex = 3
 
--- ==================== 3. GAME ПРЯМОУГОЛЬНИК (СПРАВА) ====================
 GameFrame.Name = "GameFrame"
 GameFrame.Parent = MainFrame
 GameFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
@@ -112,7 +109,6 @@ GameLabel.TextColor3 = Color3.fromRGB(80, 140, 255)
 GameLabel.TextSize = 11
 GameLabel.ZIndex = 3
 
--- ==================== ГЛАВНОЕ МЕНЮ GUI (УВЕЛИЧЕНО НА 20%) ====================
 local MenuFrame = Instance.new("Frame")
 MenuFrame.Name = "MenuFrame"
 MenuFrame.Parent = ScreenGui
@@ -134,7 +130,6 @@ MenuStroke.Color = Color3.fromRGB(60, 100, 200)
 MenuStroke.Thickness = 2
 MenuStroke.Transparency = 0.4
 
--- ==================== КНОПКА ЗАКРЫТИЯ ====================
 local CloseButton = Instance.new("TextButton")
 CloseButton.Name = "CloseButton"
 CloseButton.Parent = MenuFrame
@@ -157,7 +152,6 @@ CloseStroke.Color = Color3.fromRGB(255, 80, 80)
 CloseStroke.Thickness = 1.5
 CloseStroke.Transparency = 0.6
 
--- ==================== КАТЕГОРИИ СВЕРХУ ====================
 local CategoriesFrame = Instance.new("Frame")
 CategoriesFrame.Name = "CategoriesFrame"
 CategoriesFrame.Parent = MenuFrame
@@ -197,7 +191,6 @@ for i, catName in ipairs(categories) do
     categoryButtons[catName] = {button = catButton, stroke = catStroke}
 end
 
--- ==================== КОНТЕНТ ФРЕЙМ ====================
 local ContentFrame = Instance.new("ScrollingFrame")
 ContentFrame.Name = "ContentFrame"
 ContentFrame.Parent = MenuFrame
@@ -211,7 +204,6 @@ ContentFrame.ZIndex = 101
 ContentFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
 ContentFrame.ScrollingEnabled = true
 
--- ==================== HOME СТРАНИЦА ====================
 local HomeFrame = Instance.new("Frame")
 HomeFrame.Name = "HomeFrame"
 HomeFrame.Parent = ContentFrame
@@ -219,7 +211,6 @@ HomeFrame.BackgroundTransparency = 1
 HomeFrame.Size = UDim2.new(1, 0, 1, 0)
 HomeFrame.ZIndex = 102
 
--- Аватар игрока
 local PlayerImage = Instance.new("ImageLabel")
 PlayerImage.Parent = HomeFrame
 PlayerImage.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
@@ -238,7 +229,6 @@ PlayerImageStroke.Parent = PlayerImage
 PlayerImageStroke.Color = Color3.fromRGB(60, 100, 200)
 PlayerImageStroke.Thickness = 2
 
--- Hello текст
 local HelloLabel = Instance.new("TextLabel")
 HelloLabel.Parent = HomeFrame
 HelloLabel.BackgroundTransparency = 1
@@ -251,7 +241,6 @@ HelloLabel.TextColor3 = Color3.fromRGB(200, 200, 220)
 HelloLabel.TextSize = 20
 HelloLabel.ZIndex = 103
 
--- Game информация
 local function GetGameName()
     return game.PlaceId == 142823291 and "MM2" or "MMV"
 end
@@ -268,7 +257,6 @@ GameInfoLabel.TextColor3 = Color3.fromRGB(150, 150, 170)
 GameInfoLabel.TextSize = 14
 GameInfoLabel.ZIndex = 103
 
--- Subscription информация
 local SubLabel = Instance.new("TextLabel")
 SubLabel.Parent = HomeFrame
 SubLabel.BackgroundTransparency = 1
@@ -281,7 +269,6 @@ SubLabel.TextColor3 = Color3.fromRGB(100, 100, 120)
 SubLabel.TextSize = 14
 SubLabel.ZIndex = 103
 
--- Discord кнопка
 local DiscordButton = Instance.new("TextButton")
 DiscordButton.Parent = HomeFrame
 DiscordButton.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
@@ -304,7 +291,6 @@ DiscordStroke.Color = Color3.fromRGB(60, 100, 200)
 DiscordStroke.Thickness = 1.5
 DiscordStroke.Transparency = 0.6
 
--- Telegram кнопка
 local TelegramButton = Instance.new("TextButton")
 TelegramButton.Parent = HomeFrame
 TelegramButton.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
@@ -327,7 +313,6 @@ TelegramStroke.Color = Color3.fromRGB(60, 100, 200)
 TelegramStroke.Thickness = 1.5
 TelegramStroke.Transparency = 0.6
 
--- ==================== VISUALS СТРАНИЦА ====================
 local VisualsFrame = Instance.new("Frame")
 VisualsFrame.Name = "VisualsFrame"
 VisualsFrame.Parent = ContentFrame
@@ -336,9 +321,34 @@ VisualsFrame.Size = UDim2.new(1, 0, 1, 0)
 VisualsFrame.Visible = false
 VisualsFrame.ZIndex = 102
 
+local CombatFrame = Instance.new("Frame")
+CombatFrame.Name = "CombatFrame"
+CombatFrame.Parent = ContentFrame
+CombatFrame.BackgroundTransparency = 1
+CombatFrame.Size = UDim2.new(1, 0, 1, 0)
+CombatFrame.Visible = false
+CombatFrame.ZIndex = 102
+
+local RageFrame = Instance.new("Frame")
+RageFrame.Name = "RageFrame"
+RageFrame.Parent = ContentFrame
+RageFrame.BackgroundTransparency = 1
+RageFrame.Size = UDim2.new(1, 0, 1, 0)
+RageFrame.Visible = false
+RageFrame.ZIndex = 102
+
+local MiscFrame = Instance.new("Frame")
+MiscFrame.Name = "MiscFrame"
+MiscFrame.Parent = ContentFrame
+MiscFrame.BackgroundTransparency = 1
+MiscFrame.Size = UDim2.new(1, 0, 1, 0)
+MiscFrame.Visible = false
+MiscFrame.ZIndex = 102
+
 local TweenService = game:GetService("TweenService")
 
--- Toggle с переключателем (анимация в обе стороны)
+-- ==================== UI ФУНКЦИИ ====================
+
 local function CreateToggle(parent, text, yPosition)
     local toggleFrame = Instance.new("Frame")
     toggleFrame.Parent = parent
@@ -363,7 +373,6 @@ local function CreateToggle(parent, text, yPosition)
     toggleLabel.TextXAlignment = Enum.TextXAlignment.Left
     toggleLabel.ZIndex = 104
     
-    -- Фон переключателя
     local switchBg = Instance.new("Frame")
     switchBg.Parent = toggleFrame
     switchBg.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
@@ -376,7 +385,6 @@ local function CreateToggle(parent, text, yPosition)
     switchBgCorner.CornerRadius = UDim.new(1, 0)
     switchBgCorner.Parent = switchBg
     
-    -- Кружок переключателя
     local switchCircle = Instance.new("Frame")
     switchCircle.Parent = switchBg
     switchCircle.BackgroundColor3 = Color3.fromRGB(200, 200, 210)
@@ -402,7 +410,6 @@ local function CreateToggle(parent, text, yPosition)
     switchButton.MouseButton1Click:Connect(function()
         isOn = not isOn
         
-        -- Остановить предыдущую анимацию
         if toggleAnimation then
             toggleAnimation:Cancel()
         end
@@ -433,7 +440,6 @@ local function CreateToggle(parent, text, yPosition)
     return 50
 end
 
--- Исправленный Slider с рабочим перетаскиванием
 local function CreateSlider(parent, text, yPosition, min, max, default)
     min = min or 0
     max = max or 100
@@ -474,7 +480,6 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
     valueLabel.TextXAlignment = Enum.TextXAlignment.Right
     valueLabel.ZIndex = 104
     
-    -- Фон слайдера
     local sliderBg = Instance.new("Frame")
     sliderBg.Parent = sliderFrame
     sliderBg.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
@@ -486,7 +491,6 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
     sliderBgCorner.CornerRadius = UDim.new(1, 0)
     sliderBgCorner.Parent = sliderBg
     
-    -- Заполнение слайдера
     local sliderFill = Instance.new("Frame")
     sliderFill.Parent = sliderBg
     sliderFill.BackgroundColor3 = Color3.fromRGB(60, 100, 200)
@@ -497,7 +501,6 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
     sliderFillCorner.CornerRadius = UDim.new(1, 0)
     sliderFillCorner.Parent = sliderFill
     
-    -- Точка на слайдере
     local sliderDot = Instance.new("Frame")
     sliderDot.Parent = sliderBg
     sliderDot.BackgroundColor3 = Color3.fromRGB(200, 200, 220)
@@ -515,7 +518,6 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
     sliderDotStroke.Color = Color3.fromRGB(60, 100, 200)
     sliderDotStroke.Thickness = 2
     
-    -- Кнопка для слайдера
     local sliderButton = Instance.new("TextButton")
     sliderButton.Parent = sliderBg
     sliderButton.BackgroundTransparency = 1
@@ -523,20 +525,29 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
     sliderButton.Text = ""
     sliderButton.ZIndex = 107
     
+    local bgButton = Instance.new("TextButton")
+    bgButton.Parent = sliderBg
+    bgButton.BackgroundTransparency = 1
+    bgButton.Size = UDim2.new(1, 0, 1, 0)
+    bgButton.Text = ""
+    bgButton.ZIndex = 100
+    
     local dragging = false
     local currentAnimation = nil
+    local UserInputService = game:GetService("UserInputService")
     
-    local function updateSlider(input)
-        local mousePos = input.Position
+    local function updateSlider(mousePos)
         local absPos = sliderBg.AbsolutePosition
         local absSize = sliderBg.AbsoluteSize
         
+        if absSize.X <= 0 then return end
+        
         local pos = math.clamp((mousePos.X - absPos.X) / absSize.X, 0, 1)
         local value = math.floor(min + (max - min) * pos + 0.5)
+        value = math.clamp(value, min, max)
         
         valueLabel.Text = tostring(value)
         
-        -- Анимация в обе стороны
         if currentAnimation then
             currentAnimation:Cancel()
         end
@@ -549,11 +560,14 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
         TweenService:Create(sliderDot, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
             Position = UDim2.new(pos, 0, 0.5, 0)
         }):Play()
+        
+        return value
     end
     
     sliderButton.MouseButton1Down:Connect(function()
         dragging = true
         TweenService:Create(sliderDot, TweenInfo.new(0.1), {Size = UDim2.new(0, 20, 0, 20)}):Play()
+        updateSlider(UserInputService:GetMouseLocation())
     end)
     
     sliderButton.MouseButton1Up:Connect(function()
@@ -568,42 +582,20 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
         end
     end)
     
-    -- Обработка движения мыши
-    game:GetService("UserInputService").InputChanged:Connect(function(input)
-        if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
-            updateSlider(input)
+    local mouseConn = UserInputService.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement and dragging then
+            updateSlider(input.Position)
         end
     end)
+    table.insert(connections, mouseConn)
     
-    -- Клик по слайдеру
-    sliderButton.MouseButton1Click:Connect(function()
-        local mouse = game:GetService("UserInputService"):GetMouseLocation()
-        local absPos = sliderBg.AbsolutePosition
-        local absSize = sliderBg.AbsoluteSize
-        
-        local pos = math.clamp((mouse.X - absPos.X) / absSize.X, 0, 1)
-        local value = math.floor(min + (max - min) * pos + 0.5)
-        
-        valueLabel.Text = tostring(value)
-        
-        if currentAnimation then
-            currentAnimation:Cancel()
-        end
-        
-        currentAnimation = TweenService:Create(sliderFill, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Size = UDim2.new(pos, 0, 1, 0)
-        })
-        currentAnimation:Play()
-        
-        TweenService:Create(sliderDot, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Position = UDim2.new(pos, 0, 0.5, 0)
-        }):Play()
+    bgButton.MouseButton1Click:Connect(function()
+        updateSlider(UserInputService:GetMouseLocation())
     end)
     
     return 65
 end
 
--- Color Picker
 local function CreateColorPicker(parent, text, yPosition)
     local colorFrame = Instance.new("Frame")
     colorFrame.Parent = parent
@@ -657,7 +649,6 @@ local function CreateColorPicker(parent, text, yPosition)
     return 50
 end
 
--- Input
 local function CreateInput(parent, text, yPosition)
     local inputFrame = Instance.new("Frame")
     inputFrame.Parent = parent
@@ -717,16 +708,23 @@ local function CreateInput(parent, text, yPosition)
     return 65
 end
 
--- ==================== ДОБАВЛЯЕМ ESP ТОГГЛЫ В VISUALS ====================
+-- ==================== VISUALS СТРАНИЦА ====================
 local yPos = 10
-
--- ESP для ролей
 yPos = yPos + CreateToggle(VisualsFrame, "ESP Murderer", yPos)
 yPos = yPos + CreateToggle(VisualsFrame, "ESP Sheriff", yPos)
 yPos = yPos + CreateToggle(VisualsFrame, "ESP Hero", yPos)
 yPos = yPos + CreateToggle(VisualsFrame, "ESP Innocent", yPos)
 
--- Остальные визуалы
+-- Разделитель
+local sep1 = Instance.new("Frame")
+sep1.Parent = VisualsFrame
+sep1.BackgroundColor3 = Color3.fromRGB(60, 100, 200)
+sep1.BackgroundTransparency = 0.5
+sep1.Position = UDim2.new(0.05, 0, 0, yPos)
+sep1.Size = UDim2.new(0.9, 0, 0, 1.5)
+sep1.ZIndex = 103
+yPos = yPos + 15
+
 yPos = yPos + CreateToggle(VisualsFrame, "ESP Players", yPos)
 yPos = yPos + CreateToggle(VisualsFrame, "ESP Items", yPos)
 yPos = yPos + CreateSlider(VisualsFrame, "ESP Distance", yPos, 0, 500, 100)
@@ -734,137 +732,75 @@ yPos = yPos + CreateColorPicker(VisualsFrame, "ESP Color", yPos)
 yPos = yPos + CreateToggle(VisualsFrame, "Chams", yPos)
 yPos = yPos + CreateSlider(VisualsFrame, "FOV Size", yPos, 50, 200, 90)
 
--- Обновление canvas size для Visuals
+-- ==================== STRETCH (ДОБАВЛЯЕМ В VISUALS) ====================
+yPos = yPos + 10
+
+-- Stretch Toggle
+local stretchYPos = yPos
+yPos = yPos + CreateToggle(VisualsFrame, "Screen Stretch (4:3)", yPos)
+
+-- Stretch Force Slider
+local stretchForceYPos = yPos
+yPos = yPos + CreateSlider(VisualsFrame, "Stretch Force", yPos, 50, 100, 75)
+
 ContentFrame.CanvasSize = UDim2.new(0, 0, 0, yPos + 10)
 
 -- ==================== COMBAT СТРАНИЦА ====================
-local CombatFrame = Instance.new("Frame")
-CombatFrame.Name = "CombatFrame"
-CombatFrame.Parent = ContentFrame
-CombatFrame.BackgroundTransparency = 1
-CombatFrame.Size = UDim2.new(1, 0, 1, 0)
-CombatFrame.Visible = false
-CombatFrame.ZIndex = 102
+local combatYPos = 10
 
-yPos = 10
-yPos = yPos + CreateToggle(CombatFrame, "Silent Aim", yPos)
-yPos = yPos + CreateToggle(CombatFrame, "Aimbot", yPos)
-yPos = yPos + CreateSlider(CombatFrame, "Aimbot FOV", yPos, 10, 180, 60)
-yPos = yPos + CreateSlider(CombatFrame, "Smoothness", yPos, 1, 20, 5)
-yPos = yPos + CreateInput(CombatFrame, "Hit Chance (%)", yPos)
-yPos = yPos + CreateToggle(CombatFrame, "Auto Shoot", yPos)
+-- Silent Aim Toggle (ДОБАВЛЯЕМ ПЕРВЫМ В COMBAT)
+combatYPos = combatYPos + CreateToggle(CombatFrame, "Silent Aim", combatYPos)
 
--- ==================== ДОБАВЛЯЕМ GRAB GUN КНОПКУ В COMBAT ====================
-yPos = yPos + 10
-
--- Кнопка Grab Gun (как в Home)
-local GrabGunButton = Instance.new("TextButton")
-GrabGunButton.Parent = CombatFrame
-GrabGunButton.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
-GrabGunButton.Position = UDim2.new(0.25, 0, 0, yPos)
-GrabGunButton.Size = UDim2.new(0.5, -10, 0, 40)
-GrabGunButton.AnchorPoint = Vector2.new(0.5, 0)
-GrabGunButton.Font = Enum.Font.Code
-GrabGunButton.Text = "🔫 Grab Gun"
-GrabGunButton.TextColor3 = Color3.fromRGB(80, 140, 255)
-GrabGunButton.TextSize = 13
-GrabGunButton.ZIndex = 103
-
-local GrabGunCorner = Instance.new("UICorner")
-GrabGunCorner.CornerRadius = UDim.new(0, 6)
-GrabGunCorner.Parent = GrabGunButton
-
-local GrabGunStroke = Instance.new("UIStroke")
-GrabGunStroke.Parent = GrabGunButton
-GrabGunStroke.Color = Color3.fromRGB(60, 100, 200)
-GrabGunStroke.Thickness = 1.5
-GrabGunStroke.Transparency = 0.6
-
--- Добавляем ховер эффект как у кнопок Home
-local function AddGrabGunHover(button, stroke)
-    button.MouseEnter:Connect(function()
-        TweenService:Create(stroke, TweenInfo.new(0.15), {
-            Thickness = 2.5,
-            Transparency = 0.2,
-            Color = Color3.fromRGB(100, 150, 255)
-        }):Play()
-        TweenService:Create(button, TweenInfo.new(0.15), {
-            BackgroundColor3 = Color3.fromRGB(30, 30, 38)
-        }):Play()
-    end)
-    
-    button.MouseLeave:Connect(function()
-        TweenService:Create(stroke, TweenInfo.new(0.15), {
-            Thickness = 1.5,
-            Transparency = 0.6,
-            Color = Color3.fromRGB(60, 100, 200)
-        }):Play()
-        TweenService:Create(button, TweenInfo.new(0.15), {
-            BackgroundColor3 = Color3.fromRGB(25, 25, 30)
-        }):Play()
-    end)
-    
-    button.MouseButton1Click:Connect(function()
-        TweenService:Create(button, TweenInfo.new(0.1), {
-            Size = UDim2.new(0.5, -14, 0, 40)
-        }):Play()
-        task.wait(0.1)
-        TweenService:Create(button, TweenInfo.new(0.1), {
-            Size = UDim2.new(0.5, -10, 0, 40)
-        }):Play()
-        
-        -- Вызов Grab Gun
-        task.spawn(grabGun)
-    end)
-end
-
-AddGrabGunHover(GrabGunButton, GrabGunStroke)
-
-yPos = yPos + 60
+combatYPos = combatYPos + CreateToggle(CombatFrame, "Aimbot", combatYPos)
+combatYPos = combatYPos + CreateSlider(CombatFrame, "Aimbot FOV", combatYPos, 10, 180, 60)
+combatYPos = combatYPos + CreateSlider(CombatFrame, "Smoothness", combatYPos, 1, 20, 5)
+combatYPos = combatYPos + CreateInput(CombatFrame, "Hit Chance (%)", combatYPos)
+combatYPos = combatYPos + CreateToggle(CombatFrame, "Auto Shoot", combatYPos)
+combatYPos, _, _ = CreateColorPicker(CombatFrame, "Aimbot Color", combatYPos, Color3.fromRGB(255, 0, 0))
+combatYPos = combatYPos + CreateToggle(CombatFrame, "Lock On", combatYPos)
+combatYPos, _, _ = CreateColorPicker(CombatFrame, "Lock On Color", combatYPos, Color3.fromRGB(255, 255, 0))
+combatYPos = combatYPos + CreateToggle(CombatFrame, "Crosshair", combatYPos)
+combatYPos, _, _ = CreateColorPicker(CombatFrame, "Crosshair Color", combatYPos, Color3.fromRGB(0, 255, 0))
 
 -- ==================== RAGE СТРАНИЦА ====================
-local RageFrame = Instance.new("Frame")
-RageFrame.Name = "RageFrame"
-RageFrame.Parent = ContentFrame
-RageFrame.BackgroundTransparency = 1
-RageFrame.Size = UDim2.new(1, 0, 1, 0)
-RageFrame.Visible = false
-RageFrame.ZIndex = 102
-
-yPos = 10
-yPos = yPos + CreateToggle(RageFrame, "Rage Mode", yPos)
-yPos = yPos + CreateToggle(RageFrame, "Auto Parry", yPos)
-yPos = yPos + CreateSlider(RageFrame, "Parry Distance", yPos, 5, 50, 15)
-yPos = yPos + CreateToggle(RageFrame, "Kill Aura", yPos)
-yPos = yPos + CreateSlider(RageFrame, "Kill Aura Range", yPos, 5, 30, 10)
-yPos = yPos + CreateInput(RageFrame, "Target Player", yPos)
+local rageYPos = 10
+rageYPos = rageYPos + CreateToggle(RageFrame, "Rage Mode", rageYPos)
+rageYPos = rageYPos + CreateToggle(RageFrame, "Auto Parry", rageYPos)
+rageYPos = rageYPos + CreateSlider(RageFrame, "Parry Distance", rageYPos, 5, 50, 15)
+rageYPos, _, _ = CreateColorPicker(RageFrame, "Parry Color", rageYPos, Color3.fromRGB(0, 200, 255))
+rageYPos = rageYPos + CreateToggle(RageFrame, "Kill Aura", rageYPos)
+rageYPos = rageYPos + CreateSlider(RageFrame, "Kill Aura Range", rageYPos, 5, 30, 10)
+rageYPos, _, _ = CreateColorPicker(RageFrame, "Kill Aura Color", rageYPos, Color3.fromRGB(255, 0, 0))
+rageYPos = rageYPos + CreateToggle(RageFrame, "Auto Block", rageYPos)
+rageYPos, _, _ = CreateColorPicker(RageFrame, "Block Color", rageYPos, Color3.fromRGB(0, 150, 255))
+rageYPos = rageYPos + CreateToggle(RageFrame, "Auto Dodge", rageYPos)
+rageYPos, _, _ = CreateColorPicker(RageFrame, "Dodge Color", rageYPos, Color3.fromRGB(255, 200, 0))
+rageYPos = rageYPos + CreateInput(RageFrame, "Target Player", rageYPos)
 
 -- ==================== MISC СТРАНИЦА ====================
-local MiscFrame = Instance.new("Frame")
-MiscFrame.Name = "MiscFrame"
-MiscFrame.Parent = ContentFrame
-MiscFrame.BackgroundTransparency = 1
-MiscFrame.Size = UDim2.new(1, 0, 1, 0)
-MiscFrame.Visible = false
-MiscFrame.ZIndex = 102
-
-yPos = 10
-yPos = yPos + CreateToggle(MiscFrame, "Infinite Jump", yPos)
-yPos = yPos + CreateToggle(MiscFrame, "No Clip", yPos)
-yPos = yPos + CreateSlider(MiscFrame, "WalkSpeed", yPos, 16, 100, 16)
-yPos = yPos + CreateSlider(MiscFrame, "JumpPower", yPos, 50, 200, 50)
-yPos = yPos + CreateToggle(MiscFrame, "Fly", yPos)
-yPos = yPos + CreateInput(MiscFrame, "Fly Speed", yPos)
+local miscYPos = 10
+miscYPos = miscYPos + CreateToggle(MiscFrame, "Infinite Jump", miscYPos)
+miscYPos = miscYPos + CreateToggle(MiscFrame, "No Clip", miscYPos)
+miscYPos = miscYPos + CreateSlider(MiscFrame, "WalkSpeed", miscYPos, 16, 100, 16)
+miscYPos = miscYPos + CreateSlider(MiscFrame, "JumpPower", miscYPos, 50, 200, 50)
+miscYPos = miscYPos + CreateToggle(MiscFrame, "Fly", miscYPos)
+miscYPos = miscYPos + CreateInput(MiscFrame, "Fly Speed", miscYPos)
+miscYPos, _, _ = CreateColorPicker(MiscFrame, "Fly Color", miscYPos, Color3.fromRGB(100, 200, 255))
+miscYPos = miscYPos + CreateToggle(MiscFrame, "Teleport", miscYPos)
+miscYPos, _, _ = CreateColorPicker(MiscFrame, "Teleport Color", miscYPos, Color3.fromRGB(200, 0, 255))
 
 -- ==================== ESP ФУНКЦИИ ====================
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local LocalPlayer = Players.LocalPlayer
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
 
 local roles = {}
 local Murder = nil
 local Sheriff = nil
 local Hero = nil
+local grabbingGun = false
 
 local function applyHighlight(player, color)
     local character = player.Character
@@ -883,6 +819,9 @@ local function applyHighlight(player, color)
     else
         highlight.FillColor = color
         highlight.OutlineColor = color
+        highlight.FillTransparency = 0.5
+        highlight.OutlineTransparency = 0
+        highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
     end
 end
 
@@ -1014,8 +953,6 @@ local function updateESP()
 end
 
 -- ==================== GRAB GUN ФУНКЦИЯ ====================
-local grabbingGun = false
-
 local function grabGun()
     if grabbingGun then return end
     if not IsAlive(LocalPlayer) then return end
@@ -1061,6 +998,277 @@ local function grabGun()
     grabbingGun = false
 end
 
+-- ==================== SILENT AIM ИЗ message 7 ====================
+
+local function GetMurderer()
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player == LocalPlayer then continue end
+        
+        local character = player.Character
+        if character and (character:FindFirstChild("Knife") or player.Backpack:FindFirstChild("Knife")) then
+            return player
+        end
+    end
+    return nil
+end
+
+local function GetPredictedPosition(target)
+    local character = target.Character
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    
+    if not root or not humanoid then return nil end
+    
+    return root.Position + (root.AssemblyLinearVelocity * Vector3.new(0.75, 0.5, 0.75)) * (2.8 / 15) + (humanoid.MoveDirection * 2.8)
+end
+
+local function EquipGun(character)
+    if character:FindFirstChild("Gun") then return true end
+    
+    local gun = LocalPlayer.Backpack:FindFirstChild("Gun")
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    
+    if gun and humanoid then
+        humanoid:EquipTool(gun)
+        task.wait(0.1)
+        return true
+    end
+    
+    return false
+end
+
+local function FireSilent(gun, origin, targetPosition)
+    local shootRemote = gun:FindFirstChild("Shoot") or (gun:FindFirstChild("Events") and gun.Events:FindFirstChild("Shoot"))
+    if shootRemote then
+        shootRemote:FireServer(CFrame.new(origin), CFrame.new(targetPosition))
+        return
+    end
+    
+    local knifeLocal = gun:FindFirstChild("KnifeLocal")
+    local createBeam = knifeLocal and knifeLocal:FindFirstChild("CreateBeam")
+    if createBeam then
+        createBeam:InvokeServer(1, targetPosition, "AH2")
+    end
+end
+
+local function AttemptSilentShoot()
+    local character = LocalPlayer.Character
+    if not character then return end
+    
+    local murderer = GetMurderer()
+    if not murderer then return end
+    
+    local targetRoot = murderer.Character and murderer.Character:FindFirstChild("HumanoidRootPart")
+    if not targetRoot then return end
+    
+    task.spawn(function()
+        if not EquipGun(character) then return end
+        
+        local gun = character:FindFirstChild("Gun")
+        local rightHand = character:FindFirstChild("RightHand")
+        if not gun or not rightHand then return end
+        
+        local predicted = GetPredictedPosition(murderer) or targetRoot.Position
+        FireSilent(gun, rightHand.Position, predicted)
+    end)
+end
+
+-- Подключаем Silent Aim к тогглу
+local silentAimEnabled = false
+
+-- Находим тоггл Silent Aim и подключаем его
+for _, child in ipairs(CombatFrame:GetChildren()) do
+    if child:IsA("Frame") then
+        local label = child:FindFirstChildOfClass("TextLabel")
+        if label and label.Text == "Silent Aim" then
+            local switchButton = child:FindFirstChildOfClass("TextButton")
+            if switchButton then
+                switchButton.MouseButton1Click:Connect(function()
+                    task.wait(0.1)
+                    local isOn = false
+                    local switchBg = child:FindFirstChildOfClass("Frame")
+                    if switchBg then
+                        local circle = switchBg:FindFirstChild("Frame")
+                        if circle and circle.Position.X.Offset > 10 then
+                            isOn = true
+                        end
+                    end
+                    silentAimEnabled = isOn
+                    print("[CandyZone] Silent Aim:", isOn)
+                end)
+            end
+            break
+        end
+    end
+end
+
+-- Silent Aim через InputBegan (клавиша E)
+local UserInputService = game:GetService("UserInputService")
+
+UserInputService.InputBegan:Connect(function(input, processed)
+    if processed then return end
+    
+    if input.KeyCode == Enum.KeyCode.E and silentAimEnabled then
+        local character = LocalPlayer.Character
+        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+        
+        if humanoid and humanoid.Health > 0 then
+            AttemptSilentShoot()
+        end
+    end
+end)
+
+-- ==================== STRETCH ИЗ message 7 ====================
+
+local stretchEnabled = false
+local stretchForce = 0.75
+local stretchConnection = nil
+
+-- Находим Stretch тоггл и подключаем его
+for _, child in ipairs(VisualsFrame:GetChildren()) do
+    if child:IsA("Frame") then
+        local label = child:FindFirstChildOfClass("TextLabel")
+        if label and label.Text == "Screen Stretch (4:3)" then
+            local switchButton = child:FindFirstChildOfClass("TextButton")
+            if switchButton then
+                switchButton.MouseButton1Click:Connect(function()
+                    task.wait(0.1)
+                    local isOn = false
+                    local switchBg = child:FindFirstChildOfClass("Frame")
+                    if switchBg then
+                        local circle = switchBg:FindFirstChild("Frame")
+                        if circle and circle.Position.X.Offset > 10 then
+                            isOn = true
+                        end
+                    end
+                    stretchEnabled = isOn
+                    
+                    if stretchEnabled then
+                        if not stretchConnection then
+                            stretchConnection = RunService.RenderStepped:Connect(function()
+                                local camera = workspace.CurrentCamera
+                                if camera then 
+                                    camera.CFrame = camera.CFrame * CFrame.new(0, 0, 0, 1, 0, 0, 0, stretchForce, 0, 0, 0, 1) 
+                                end
+                            end)
+                        end
+                    else
+                        if stretchConnection then 
+                            stretchConnection:Disconnect()
+                            stretchConnection = nil 
+                        end
+                        pcall(function()
+                            workspace.CurrentCamera.CFrame = workspace.CurrentCamera.CFrame
+                        end)
+                    end
+                    print("[CandyZone] Stretch:", isOn)
+                end)
+            end
+            break
+        end
+    end
+end
+
+-- Находим Stretch Force слайдер и подключаем его
+for _, child in ipairs(VisualsFrame:GetChildren()) do
+    if child:IsA("Frame") then
+        local label = child:FindFirstChildOfClass("TextLabel")
+        if label and label.Text == "Stretch Force" then
+            local sliderFill = child:FindFirstChildOfClass("Frame")
+            if sliderFill then
+                -- Сохраняем ссылку на слайдер для обновления
+                local function updateStretchForce(value)
+                    stretchForce = value / 100
+                    print("[CandyZone] Stretch Force:", stretchForce)
+                end
+                -- Подключаем через ValueLabel
+                local valueLabel = child:FindFirstChild("ValueLabel")
+                if valueLabel then
+                    valueLabel:GetPropertyChangedSignal("Text"):Connect(function()
+                        local val = tonumber(valueLabel.Text)
+                        if val then
+                            updateStretchForce(val)
+                        end
+                    end)
+                end
+            end
+            break
+        end
+    end
+end
+
+-- ==================== ДОБАВЛЯЕМ GRAB GUN КНОПКУ В COMBAT ====================
+local grabGunFrame = Instance.new("Frame")
+grabGunFrame.Parent = CombatFrame
+grabGunFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+grabGunFrame.Position = UDim2.new(0, 0, 0, combatYPos)
+grabGunFrame.Size = UDim2.new(1, 0, 0, 50)
+grabGunFrame.ZIndex = 103
+
+local grabGunCorner = Instance.new("UICorner")
+grabGunCorner.CornerRadius = UDim.new(0, 8)
+grabGunCorner.Parent = grabGunFrame
+
+local grabGunLabel = Instance.new("TextLabel")
+grabGunLabel.Parent = grabGunFrame
+grabGunLabel.BackgroundTransparency = 1
+grabGunLabel.Position = UDim2.new(0, 15, 0, 0)
+grabGunLabel.Size = UDim2.new(1, -30, 0, 50)
+grabGunLabel.Font = Enum.Font.Code
+grabGunLabel.Text = "🔫 Grab Gun"
+grabGunLabel.TextColor3 = Color3.fromRGB(80, 140, 255)
+grabGunLabel.TextSize = 16
+grabGunLabel.TextXAlignment = Enum.TextXAlignment.Center
+grabGunLabel.ZIndex = 104
+
+local grabGunButton = Instance.new("TextButton")
+grabGunButton.Parent = grabGunFrame
+grabGunButton.Size = UDim2.new(1, 0, 1, 0)
+grabGunButton.BackgroundTransparency = 1
+grabGunButton.Text = ""
+grabGunButton.ZIndex = 105
+
+local grabGunStroke = Instance.new("UIStroke")
+grabGunStroke.Parent = grabGunFrame
+grabGunStroke.Color = Color3.fromRGB(60, 100, 200)
+grabGunStroke.Thickness = 1.5
+grabGunStroke.Transparency = 0.6
+
+grabGunButton.MouseEnter:Connect(function()
+    TweenService:Create(grabGunStroke, TweenInfo.new(0.15), {
+        Thickness = 2.5,
+        Transparency = 0.2,
+        Color = Color3.fromRGB(100, 150, 255)
+    }):Play()
+    TweenService:Create(grabGunFrame, TweenInfo.new(0.15), {
+        BackgroundColor3 = Color3.fromRGB(30, 30, 38)
+    }):Play()
+end)
+
+grabGunButton.MouseLeave:Connect(function()
+    TweenService:Create(grabGunStroke, TweenInfo.new(0.15), {
+        Thickness = 1.5,
+        Transparency = 0.6,
+        Color = Color3.fromRGB(60, 100, 200)
+    }):Play()
+    TweenService:Create(grabGunFrame, TweenInfo.new(0.15), {
+        BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    }):Play()
+end)
+
+grabGunButton.MouseButton1Click:Connect(function()
+    TweenService:Create(grabGunFrame, TweenInfo.new(0.1), {
+        Size = UDim2.new(1, 0, 0, 45)
+    }):Play()
+    task.wait(0.1)
+    TweenService:Create(grabGunFrame, TweenInfo.new(0.1), {
+        Size = UDim2.new(1, 0, 0, 50)
+    }):Play()
+    task.spawn(grabGun)
+end)
+
+combatYPos = combatYPos + 60
+
 -- ==================== ЗАПУСК ESP ЦИКЛА ====================
 task.spawn(function()
     while true do
@@ -1069,14 +1277,14 @@ task.spawn(function()
     end
 end)
 
--- ==================== ФУНКЦИИ ====================
+-- ==================== ОСТАЛЬНЫЕ ФУНКЦИИ (FPS, MENU, НАВИГАЦИЯ) ====================
 
-local RunService = game:GetService("RunService")
+local RunService2 = game:GetService("RunService")
 local lastTime = tick()
 local frameCount = 0
 local fps = 0
 
-RunService.RenderStepped:Connect(function()
+RunService2.RenderStepped:Connect(function()
     frameCount = frameCount + 1
     local currentTime = tick()
     
@@ -1090,7 +1298,6 @@ end)
 
 GameLabel.Text = GetGameName()
 
--- ==================== ОТКРЫТИЕ/ЗАКРЫТИЕ МЕНЮ (АНИМАЦИЯ В ОБЕ СТОРОНЫ) ====================
 local menuOpen = false
 local openAnimation = nil
 local closeAnimation = nil
@@ -1117,7 +1324,6 @@ local function OpenMenu()
     })
     openAnimation:Play()
     
-    -- Анимация появления категорий
     for i, catName in ipairs(categories) do
         local btn = categoryButtons[catName].button
         btn.Position = btn.Position - UDim2.new(0, 0, 0, 30)
@@ -1181,7 +1387,6 @@ CloseButton.MouseLeave:Connect(function()
     }):Play()
 end)
 
--- ==================== ПЕРЕКЛЮЧЕНИЕ КАТЕГОРИЙ (АНИМАЦИЯ В ОБЕ СТОРОНЫ) ====================
 local function SwitchCategory(categoryName)
     if currentCategory == categoryName then return end
     
@@ -1201,7 +1406,6 @@ local function SwitchCategory(categoryName)
     elseif categoryName == "Misc" then newFrame = MiscFrame
     end
     
-    -- Анимация исчезновения старого фрейма
     if oldFrame then
         TweenService:Create(oldFrame, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
             Position = UDim2.new(-0.1, 0, 0, 0)
@@ -1212,7 +1416,6 @@ local function SwitchCategory(categoryName)
         oldFrame.Position = UDim2.new(0, 0, 0, 0)
     end
     
-    -- Анимация появления нового фрейма
     if newFrame then
         newFrame.Position = UDim2.new(0.1, 0, 0, 0)
         newFrame.Visible = true
@@ -1224,7 +1427,6 @@ local function SwitchCategory(categoryName)
     
     currentCategory = categoryName
     
-    -- Обновить стиль кнопок
     for name, data in pairs(categoryButtons) do
         if name == categoryName then
             TweenService:Create(data.button, TweenInfo.new(0.2), {
@@ -1246,13 +1448,11 @@ local function SwitchCategory(categoryName)
     end
 end
 
--- Подключение кнопок категорий
 for name, data in pairs(categoryButtons) do
     data.button.MouseButton1Click:Connect(function()
         SwitchCategory(name)
     end)
     
-    -- Hover эффект для категорий
     data.button.MouseEnter:Connect(function()
         if currentCategory ~= name then
             TweenService:Create(data.stroke, TweenInfo.new(0.15), {
@@ -1272,10 +1472,8 @@ for name, data in pairs(categoryButtons) do
     end)
 end
 
--- Установить Home по умолчанию
 SwitchCategory("Home")
 
--- ==================== ЭФФЕКТЫ НАВЕДЕНИЯ ====================
 local function AddHoverEffect(frame, stroke)
     local button = Instance.new("TextButton")
     button.Parent = frame
@@ -1312,7 +1510,6 @@ end
 AddHoverEffect(FPSFrame, FPSStroke)
 AddHoverEffect(GameFrame, GameStroke)
 
--- Эффект для кнопок Home
 local function AddButtonHover(button, stroke)
     button.MouseEnter:Connect(function()
         TweenService:Create(stroke, TweenInfo.new(0.15), {
@@ -1351,7 +1548,6 @@ end
 AddButtonHover(DiscordButton, DiscordStroke)
 AddButtonHover(TelegramButton, TelegramStroke)
 
--- Анимация появления аватара
 task.wait(0.3)
 PlayerImage.Size = UDim2.new(0, 0, 0, 0)
 TweenService:Create(PlayerImage, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
@@ -1361,4 +1557,4 @@ TweenService:Create(PlayerImage, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.
 print("[CANDY ZONE] >> GUI loaded successfully")
 print("[CANDY ZONE] >> Game: " .. GetGameName())
 print("[CANDY ZONE] >> User: " .. game.Players.LocalPlayer.Name)
-print("[CANDY ZONE] >> ESP and Grab Gun added!")
+print("[CANDY ZONE] >> Silent Aim and Stretch added!")
