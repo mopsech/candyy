@@ -8,13 +8,13 @@ local TitleLabel = Instance.new("TextLabel")
 local GameFrame = Instance.new("Frame")
 local GameLabel = Instance.new("TextLabel")
 
-local connections = {}
-
+-- Защита от удаления
 ScreenGui.Parent = game:GetService("CoreGui")
 ScreenGui.Name = "CandyZoneExecutor"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
+-- ==================== ОСНОВНОЙ КОНТЕЙНЕР ====================
 MainFrame.Name = "MainFrame"
 MainFrame.Parent = ScreenGui
 MainFrame.BackgroundTransparency = 1
@@ -22,6 +22,7 @@ MainFrame.Position = UDim2.new(0.5, 0, 0, 10)
 MainFrame.Size = UDim2.new(0, 280, 0, 40)
 MainFrame.AnchorPoint = Vector2.new(0.5, 0)
 
+-- ==================== 1. FPS ПРЯМОУГОЛЬНИК (СЛЕВА) ====================
 FPSFrame.Name = "FPSFrame"
 FPSFrame.Parent = MainFrame
 FPSFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
@@ -51,6 +52,7 @@ FPSLabel.TextColor3 = Color3.fromRGB(80, 140, 255)
 FPSLabel.TextSize = 11
 FPSLabel.ZIndex = 3
 
+-- ==================== 2. TITLE ПРЯМОУГОЛЬНИК (ЦЕНТР) ====================
 TitleFrame.Name = "TitleFrame"
 TitleFrame.Parent = MainFrame
 TitleFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
@@ -80,6 +82,7 @@ TitleLabel.TextColor3 = Color3.fromRGB(80, 140, 255)
 TitleLabel.TextSize = 13
 TitleLabel.ZIndex = 3
 
+-- ==================== 3. GAME ПРЯМОУГОЛЬНИК (СПРАВА) ====================
 GameFrame.Name = "GameFrame"
 GameFrame.Parent = MainFrame
 GameFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
@@ -109,6 +112,7 @@ GameLabel.TextColor3 = Color3.fromRGB(80, 140, 255)
 GameLabel.TextSize = 11
 GameLabel.ZIndex = 3
 
+-- ==================== ГЛАВНОЕ МЕНЮ GUI (УВЕЛИЧЕНО НА 20%) ====================
 local MenuFrame = Instance.new("Frame")
 MenuFrame.Name = "MenuFrame"
 MenuFrame.Parent = ScreenGui
@@ -130,6 +134,7 @@ MenuStroke.Color = Color3.fromRGB(60, 100, 200)
 MenuStroke.Thickness = 2
 MenuStroke.Transparency = 0.4
 
+-- ==================== КНОПКА ЗАКРЫТИЯ ====================
 local CloseButton = Instance.new("TextButton")
 CloseButton.Name = "CloseButton"
 CloseButton.Parent = MenuFrame
@@ -152,6 +157,7 @@ CloseStroke.Color = Color3.fromRGB(255, 80, 80)
 CloseStroke.Thickness = 1.5
 CloseStroke.Transparency = 0.6
 
+-- ==================== КАТЕГОРИИ СВЕРХУ ====================
 local CategoriesFrame = Instance.new("Frame")
 CategoriesFrame.Name = "CategoriesFrame"
 CategoriesFrame.Parent = MenuFrame
@@ -175,7 +181,7 @@ for i, catName in ipairs(categories) do
     catButton.Font = Enum.Font.Code
     catButton.Text = catName
     catButton.TextColor3 = Color3.fromRGB(100, 100, 120)
-    catButton.TextSize = 13
+    catButton.TextSize = 14
     catButton.ZIndex = 102
     
     local catCorner = Instance.new("UICorner")
@@ -191,6 +197,7 @@ for i, catName in ipairs(categories) do
     categoryButtons[catName] = {button = catButton, stroke = catStroke}
 end
 
+-- ==================== КОНТЕНТ ФРЕЙМ ====================
 local ContentFrame = Instance.new("ScrollingFrame")
 ContentFrame.Name = "ContentFrame"
 ContentFrame.Parent = MenuFrame
@@ -204,6 +211,7 @@ ContentFrame.ZIndex = 101
 ContentFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
 ContentFrame.ScrollingEnabled = true
 
+-- ==================== HOME СТРАНИЦА ====================
 local HomeFrame = Instance.new("Frame")
 HomeFrame.Name = "HomeFrame"
 HomeFrame.Parent = ContentFrame
@@ -211,6 +219,7 @@ HomeFrame.BackgroundTransparency = 1
 HomeFrame.Size = UDim2.new(1, 0, 1, 0)
 HomeFrame.ZIndex = 102
 
+-- Аватар игрока
 local PlayerImage = Instance.new("ImageLabel")
 PlayerImage.Parent = HomeFrame
 PlayerImage.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
@@ -229,6 +238,7 @@ PlayerImageStroke.Parent = PlayerImage
 PlayerImageStroke.Color = Color3.fromRGB(60, 100, 200)
 PlayerImageStroke.Thickness = 2
 
+-- Hello текст
 local HelloLabel = Instance.new("TextLabel")
 HelloLabel.Parent = HomeFrame
 HelloLabel.BackgroundTransparency = 1
@@ -241,6 +251,7 @@ HelloLabel.TextColor3 = Color3.fromRGB(200, 200, 220)
 HelloLabel.TextSize = 20
 HelloLabel.ZIndex = 103
 
+-- Game информация
 local function GetGameName()
     return game.PlaceId == 142823291 and "MM2" or "MMV"
 end
@@ -257,6 +268,7 @@ GameInfoLabel.TextColor3 = Color3.fromRGB(150, 150, 170)
 GameInfoLabel.TextSize = 14
 GameInfoLabel.ZIndex = 103
 
+-- Subscription информация
 local SubLabel = Instance.new("TextLabel")
 SubLabel.Parent = HomeFrame
 SubLabel.BackgroundTransparency = 1
@@ -269,6 +281,7 @@ SubLabel.TextColor3 = Color3.fromRGB(100, 100, 120)
 SubLabel.TextSize = 14
 SubLabel.ZIndex = 103
 
+-- Discord кнопка
 local DiscordButton = Instance.new("TextButton")
 DiscordButton.Parent = HomeFrame
 DiscordButton.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
@@ -291,6 +304,7 @@ DiscordStroke.Color = Color3.fromRGB(60, 100, 200)
 DiscordStroke.Thickness = 1.5
 DiscordStroke.Transparency = 0.6
 
+-- Telegram кнопка
 local TelegramButton = Instance.new("TextButton")
 TelegramButton.Parent = HomeFrame
 TelegramButton.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
@@ -313,6 +327,7 @@ TelegramStroke.Color = Color3.fromRGB(60, 100, 200)
 TelegramStroke.Thickness = 1.5
 TelegramStroke.Transparency = 0.6
 
+-- ==================== VISUALS СТРАНИЦА ====================
 local VisualsFrame = Instance.new("Frame")
 VisualsFrame.Name = "VisualsFrame"
 VisualsFrame.Parent = ContentFrame
@@ -321,32 +336,9 @@ VisualsFrame.Size = UDim2.new(1, 0, 1, 0)
 VisualsFrame.Visible = false
 VisualsFrame.ZIndex = 102
 
-local CombatFrame = Instance.new("Frame")
-CombatFrame.Name = "CombatFrame"
-CombatFrame.Parent = ContentFrame
-CombatFrame.BackgroundTransparency = 1
-CombatFrame.Size = UDim2.new(1, 0, 1, 0)
-CombatFrame.Visible = false
-CombatFrame.ZIndex = 102
-
-local RageFrame = Instance.new("Frame")
-RageFrame.Name = "RageFrame"
-RageFrame.Parent = ContentFrame
-RageFrame.BackgroundTransparency = 1
-RageFrame.Size = UDim2.new(1, 0, 1, 0)
-RageFrame.Visible = false
-RageFrame.ZIndex = 102
-
-local MiscFrame = Instance.new("Frame")
-MiscFrame.Name = "MiscFrame"
-MiscFrame.Parent = ContentFrame
-MiscFrame.BackgroundTransparency = 1
-MiscFrame.Size = UDim2.new(1, 0, 1, 0)
-MiscFrame.Visible = false
-MiscFrame.ZIndex = 102
-
 local TweenService = game:GetService("TweenService")
 
+-- Toggle с переключателем (анимация в обе стороны)
 local function CreateToggle(parent, text, yPosition)
     local toggleFrame = Instance.new("Frame")
     toggleFrame.Parent = parent
@@ -371,6 +363,7 @@ local function CreateToggle(parent, text, yPosition)
     toggleLabel.TextXAlignment = Enum.TextXAlignment.Left
     toggleLabel.ZIndex = 104
     
+    -- Фон переключателя
     local switchBg = Instance.new("Frame")
     switchBg.Parent = toggleFrame
     switchBg.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
@@ -383,6 +376,7 @@ local function CreateToggle(parent, text, yPosition)
     switchBgCorner.CornerRadius = UDim.new(1, 0)
     switchBgCorner.Parent = switchBg
     
+    -- Кружок переключателя
     local switchCircle = Instance.new("Frame")
     switchCircle.Parent = switchBg
     switchCircle.BackgroundColor3 = Color3.fromRGB(200, 200, 210)
@@ -408,6 +402,7 @@ local function CreateToggle(parent, text, yPosition)
     switchButton.MouseButton1Click:Connect(function()
         isOn = not isOn
         
+        -- Остановить предыдущую анимацию
         if toggleAnimation then
             toggleAnimation:Cancel()
         end
@@ -438,6 +433,7 @@ local function CreateToggle(parent, text, yPosition)
     return 50
 end
 
+-- Исправленный Slider с рабочим перетаскиванием
 local function CreateSlider(parent, text, yPosition, min, max, default)
     min = min or 0
     max = max or 100
@@ -478,6 +474,7 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
     valueLabel.TextXAlignment = Enum.TextXAlignment.Right
     valueLabel.ZIndex = 104
     
+    -- Фон слайдера
     local sliderBg = Instance.new("Frame")
     sliderBg.Parent = sliderFrame
     sliderBg.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
@@ -489,6 +486,7 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
     sliderBgCorner.CornerRadius = UDim.new(1, 0)
     sliderBgCorner.Parent = sliderBg
     
+    -- Заполнение слайдера
     local sliderFill = Instance.new("Frame")
     sliderFill.Parent = sliderBg
     sliderFill.BackgroundColor3 = Color3.fromRGB(60, 100, 200)
@@ -499,6 +497,7 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
     sliderFillCorner.CornerRadius = UDim.new(1, 0)
     sliderFillCorner.Parent = sliderFill
     
+    -- Точка на слайдере
     local sliderDot = Instance.new("Frame")
     sliderDot.Parent = sliderBg
     sliderDot.BackgroundColor3 = Color3.fromRGB(200, 200, 220)
@@ -516,6 +515,7 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
     sliderDotStroke.Color = Color3.fromRGB(60, 100, 200)
     sliderDotStroke.Thickness = 2
     
+    -- Кнопка для слайдера
     local sliderButton = Instance.new("TextButton")
     sliderButton.Parent = sliderBg
     sliderButton.BackgroundTransparency = 1
@@ -523,29 +523,20 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
     sliderButton.Text = ""
     sliderButton.ZIndex = 107
     
-    local bgButton = Instance.new("TextButton")
-    bgButton.Parent = sliderBg
-    bgButton.BackgroundTransparency = 1
-    bgButton.Size = UDim2.new(1, 0, 1, 0)
-    bgButton.Text = ""
-    bgButton.ZIndex = 100
-    
     local dragging = false
     local currentAnimation = nil
-    local UserInputService = game:GetService("UserInputService")
     
-    local function updateSlider(mousePos)
+    local function updateSlider(input)
+        local mousePos = input.Position
         local absPos = sliderBg.AbsolutePosition
         local absSize = sliderBg.AbsoluteSize
         
-        if absSize.X <= 0 then return end
-        
         local pos = math.clamp((mousePos.X - absPos.X) / absSize.X, 0, 1)
         local value = math.floor(min + (max - min) * pos + 0.5)
-        value = math.clamp(value, min, max)
         
         valueLabel.Text = tostring(value)
         
+        -- Анимация в обе стороны
         if currentAnimation then
             currentAnimation:Cancel()
         end
@@ -558,14 +549,11 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
         TweenService:Create(sliderDot, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
             Position = UDim2.new(pos, 0, 0.5, 0)
         }):Play()
-        
-        return value
     end
     
     sliderButton.MouseButton1Down:Connect(function()
         dragging = true
         TweenService:Create(sliderDot, TweenInfo.new(0.1), {Size = UDim2.new(0, 20, 0, 20)}):Play()
-        updateSlider(UserInputService:GetMouseLocation())
     end)
     
     sliderButton.MouseButton1Up:Connect(function()
@@ -580,23 +568,43 @@ local function CreateSlider(parent, text, yPosition, min, max, default)
         end
     end)
     
-    local mouseConn = UserInputService.InputChanged:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseMovement and dragging then
-            updateSlider(input.Position)
+    -- Обработка движения мыши
+    game:GetService("UserInputService").InputChanged:Connect(function(input)
+        if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+            updateSlider(input)
         end
     end)
-    table.insert(connections, mouseConn)
     
-    bgButton.MouseButton1Click:Connect(function()
-        updateSlider(UserInputService:GetMouseLocation())
+    -- Клик по слайдеру
+    sliderButton.MouseButton1Click:Connect(function()
+        local mouse = game:GetService("UserInputService"):GetMouseLocation()
+        local absPos = sliderBg.AbsolutePosition
+        local absSize = sliderBg.AbsoluteSize
+        
+        local pos = math.clamp((mouse.X - absPos.X) / absSize.X, 0, 1)
+        local value = math.floor(min + (max - min) * pos + 0.5)
+        
+        valueLabel.Text = tostring(value)
+        
+        if currentAnimation then
+            currentAnimation:Cancel()
+        end
+        
+        currentAnimation = TweenService:Create(sliderFill, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Size = UDim2.new(pos, 0, 1, 0)
+        })
+        currentAnimation:Play()
+        
+        TweenService:Create(sliderDot, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Position = UDim2.new(pos, 0, 0.5, 0)
+        }):Play()
     end)
     
     return 65
 end
 
-local function CreateColorPicker(parent, text, yPosition, color)
-    color = color or Color3.fromRGB(255, 100, 100)
-    
+-- Color Picker
+local function CreateColorPicker(parent, text, yPosition)
     local colorFrame = Instance.new("Frame")
     colorFrame.Parent = parent
     colorFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
@@ -622,7 +630,7 @@ local function CreateColorPicker(parent, text, yPosition, color)
     
     local colorButton = Instance.new("TextButton")
     colorButton.Parent = colorFrame
-    colorButton.BackgroundColor3 = color
+    colorButton.BackgroundColor3 = Color3.fromRGB(255, 100, 100)
     colorButton.Position = UDim2.new(1, -40, 0.5, 0)
     colorButton.Size = UDim2.new(0, 28, 0, 28)
     colorButton.AnchorPoint = Vector2.new(0, 0.5)
@@ -638,25 +646,6 @@ local function CreateColorPicker(parent, text, yPosition, color)
     colorStroke.Color = Color3.fromRGB(255, 255, 255)
     colorStroke.Thickness = 2
     
-    local hexLabel = Instance.new("TextLabel")
-    hexLabel.Parent = colorFrame
-    hexLabel.BackgroundTransparency = 1
-    hexLabel.Position = UDim2.new(1, -100, 0, 0)
-    hexLabel.Size = UDim2.new(0, 55, 0, 40)
-    hexLabel.Font = Enum.Font.Code
-    hexLabel.TextColor3 = Color3.fromRGB(150, 150, 170)
-    hexLabel.TextSize = 11
-    hexLabel.TextXAlignment = Enum.TextXAlignment.Right
-    hexLabel.ZIndex = 104
-    
-    local function updateHex()
-        local r = math.floor(colorButton.BackgroundColor3.R * 255)
-        local g = math.floor(colorButton.BackgroundColor3.G * 255)
-        local b = math.floor(colorButton.BackgroundColor3.B * 255)
-        hexLabel.Text = string.format("#%02X%02X%02X", r, g, b)
-    end
-    updateHex()
-    
     colorButton.MouseEnter:Connect(function()
         TweenService:Create(colorButton, TweenInfo.new(0.2), {Size = UDim2.new(0, 32, 0, 32)}):Play()
     end)
@@ -665,129 +654,10 @@ local function CreateColorPicker(parent, text, yPosition, color)
         TweenService:Create(colorButton, TweenInfo.new(0.2), {Size = UDim2.new(0, 28, 0, 28)}):Play()
     end)
     
-    local function setColor(newColor)
-        colorButton.BackgroundColor3 = newColor
-        updateHex()
-    end
-    
-    return 50, colorButton, setColor
+    return 50
 end
 
-local function CreateColorPickerFull(parent, text, yPosition, color)
-    local frame = Instance.new("Frame")
-    frame.Parent = parent
-    frame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
-    frame.Position = UDim2.new(0, 0, 0, yPosition)
-    frame.Size = UDim2.new(1, 0, 0, 100)
-    frame.ZIndex = 103
-    
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 8)
-    corner.Parent = frame
-    
-    local label = Instance.new("TextLabel")
-    label.Parent = frame
-    label.BackgroundTransparency = 1
-    label.Position = UDim2.new(0, 15, 0, 5)
-    label.Size = UDim2.new(0.7, 0, 0, 20)
-    label.Font = Enum.Font.Code
-    label.Text = text
-    label.TextColor3 = Color3.fromRGB(150, 150, 170)
-    label.TextSize = 14
-    label.TextXAlignment = Enum.TextXAlignment.Left
-    label.ZIndex = 104
-    
-    local previewFrame = Instance.new("Frame")
-    previewFrame.Parent = frame
-    previewFrame.BackgroundColor3 = color or Color3.fromRGB(255, 0, 0)
-    previewFrame.Position = UDim2.new(1, -45, 0, 5)
-    previewFrame.Size = UDim2.new(0, 28, 0, 28)
-    previewFrame.ZIndex = 104
-    
-    local previewCorner = Instance.new("UICorner")
-    previewCorner.CornerRadius = UDim.new(1, 0)
-    previewCorner.Parent = previewFrame
-    
-    local previewStroke = Instance.new("UIStroke")
-    previewStroke.Parent = previewFrame
-    previewStroke.Color = Color3.fromRGB(255, 255, 255)
-    previewStroke.Thickness = 2
-    
-    local hexLabel = Instance.new("TextLabel")
-    hexLabel.Parent = frame
-    hexLabel.BackgroundTransparency = 1
-    hexLabel.Position = UDim2.new(1, -100, 0, 5)
-    hexLabel.Size = UDim2.new(0, 50, 0, 20)
-    hexLabel.Font = Enum.Font.Code
-    hexLabel.TextColor3 = Color3.fromRGB(150, 150, 170)
-    hexLabel.TextSize = 10
-    hexLabel.TextXAlignment = Enum.TextXAlignment.Right
-    hexLabel.ZIndex = 104
-    
-    local rSlider, getR = CreateSlider(frame, "R", 30, 0, 255, color and color.R*255 or 255)
-    local gSlider, getG = CreateSlider(frame, "G", 95, 0, 255, color and color.G*255 or 0)
-    local bSlider, getB = CreateSlider(frame, "B", 160, 0, 255, color and color.B*255 or 0)
-    
-    local function updatePreview()
-        local r = getR()
-        local g = getG()
-        local b = getB()
-        local newColor = Color3.fromRGB(r, g, b)
-        previewFrame.BackgroundColor3 = newColor
-        hexLabel.Text = string.format("#%02X%02X%02X", r, g, b)
-        return newColor
-    end
-    
-    local function updateFromColor(newColor)
-        local r = math.floor(newColor.R * 255)
-        local g = math.floor(newColor.G * 255)
-        local b = math.floor(newColor.B * 255)
-        
-        local rPos = (r - 0) / (255 - 0)
-        local gPos = (g - 0) / (255 - 0)
-        local bPos = (b - 0) / (255 - 0)
-        
-        local rFill = rSlider:FindFirstChild("SliderFill")
-        local rDot = rSlider:FindFirstChild("SliderDot")
-        if rFill and rDot then
-            rFill.Size = UDim2.new(rPos, 0, 1, 0)
-            rDot.Position = UDim2.new(rPos, 0, 0.5, 0)
-        end
-        
-        local gFill = gSlider:FindFirstChild("SliderFill")
-        local gDot = gSlider:FindFirstChild("SliderDot")
-        if gFill and gDot then
-            gFill.Size = UDim2.new(gPos, 0, 1, 0)
-            gDot.Position = UDim2.new(gPos, 0, 0.5, 0)
-        end
-        
-        local bFill = bSlider:FindFirstChild("SliderFill")
-        local bDot = bSlider:FindFirstChild("SliderDot")
-        if bFill and bDot then
-            bFill.Size = UDim2.new(bPos, 0, 1, 0)
-            bDot.Position = UDim2.new(bPos, 0, 0.5, 0)
-        end
-        
-        local rLabel = rSlider:FindFirstChild("ValueLabel")
-        local gLabel = gSlider:FindFirstChild("ValueLabel")
-        local bLabel = bSlider:FindFirstChild("ValueLabel")
-        if rLabel then rLabel.Text = tostring(r) end
-        if gLabel then gLabel.Text = tostring(g) end
-        if bLabel then bLabel.Text = tostring(b) end
-        
-        previewFrame.BackgroundColor3 = newColor
-        hexLabel.Text = string.format("#%02X%02X%02X", r, g, b)
-    end
-    
-    game:GetService("RunService").Heartbeat:Connect(function()
-        if frame.Visible then
-            updatePreview()
-        end
-    end)
-    
-    return 230, previewFrame, updateFromColor
-end
-
+-- Input
 local function CreateInput(parent, text, yPosition)
     local inputFrame = Instance.new("Frame")
     inputFrame.Parent = parent
@@ -847,336 +717,71 @@ local function CreateInput(parent, text, yPosition)
     return 65
 end
 
--- ==================== VISUALS СТРАНИЦА С ЦВЕТАМИ ====================
+-- ==================== ДОБАВЛЯЕМ ESP ТОГГЛЫ В VISUALS ====================
 local yPos = 10
-yPos = yPos + CreateToggle(VisualsFrame, "ESP Players", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Sheriff Color", yPos, Color3.fromRGB(0, 255, 0))
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Murderer Color", yPos, Color3.fromRGB(255, 0, 0))
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Innocent Color", yPos, Color3.fromRGB(0, 150, 255))
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Traitor Color", yPos, Color3.fromRGB(255, 0, 200))
-yPos = yPos + CreateToggle(VisualsFrame, "ESP Items", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Gun Color", yPos, Color3.fromRGB(255, 200, 50))
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Knife Color", yPos, Color3.fromRGB(200, 200, 200))
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Ammo Color", yPos, Color3.fromRGB(255, 150, 0))
-yPos = yPos + CreateSlider(VisualsFrame, "ESP Distance", yPos, 0, 500, 100)
-yPos = yPos + CreateToggle(VisualsFrame, "Chams", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Chams Color", yPos, Color3.fromRGB(0, 255, 255))
-yPos = yPos + CreateToggle(VisualsFrame, "Traces", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Traces Color", yPos, Color3.fromRGB(255, 255, 0))
-yPos = yPos + CreateSlider(VisualsFrame, "Trace Length", yPos, 10, 200, 80)
-yPos = yPos + CreateToggle(VisualsFrame, "Glow", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Glow Color", yPos, Color3.fromRGB(100, 150, 255))
-yPos = yPos + CreateSlider(VisualsFrame, "Glow Size", yPos, 5, 50, 15)
-yPos = yPos + CreateToggle(VisualsFrame, "Aura", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Aura Color", yPos, Color3.fromRGB(255, 100, 255))
-yPos = yPos + CreateSlider(VisualsFrame, "Aura Size", yPos, 5, 30, 10)
-yPos = yPos + CreateToggle(VisualsFrame, "FOV Circle", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "FOV Circle Color", yPos, Color3.fromRGB(255, 255, 255))
-yPos = yPos + CreateSlider(VisualsFrame, "FOV Size", yPos, 50, 200, 90)
-yPos = yPos + CreateToggle(VisualsFrame, "Hitbox", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Hitbox Color", yPos, Color3.fromRGB(255, 0, 0))
-yPos = yPos + CreateToggle(VisualsFrame, "Skeleton", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Skeleton Color", yPos, Color3.fromRGB(255, 255, 255))
-yPos = yPos + CreateToggle(VisualsFrame, "Head Dot", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Head Dot Color", yPos, Color3.fromRGB(255, 50, 50))
-yPos = yPos + CreateSlider(VisualsFrame, "Head Dot Size", yPos, 1, 10, 3)
-yPos = yPos + CreateToggle(VisualsFrame, "Name ESP", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Name Color", yPos, Color3.fromRGB(255, 255, 255))
-yPos = yPos + CreateToggle(VisualsFrame, "Health Bar", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Health Color", yPos, Color3.fromRGB(0, 255, 0))
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Health Low Color", yPos, Color3.fromRGB(255, 0, 0))
-yPos = yPos + CreateToggle(VisualsFrame, "Box ESP", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Box Color", yPos, Color3.fromRGB(100, 150, 255))
-yPos = yPos + CreateToggle(VisualsFrame, "Corner Box", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Corner Box Color", yPos, Color3.fromRGB(0, 255, 0))
-yPos = yPos + CreateToggle(VisualsFrame, "2D Box", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "2D Box Color", yPos, Color3.fromRGB(255, 200, 0))
-yPos = yPos + CreateToggle(VisualsFrame, "Tracers", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Tracers Color", yPos, Color3.fromRGB(100, 255, 100))
-yPos = yPos + CreateToggle(VisualsFrame, "Line ESP", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Line Color", yPos, Color3.fromRGB(200, 200, 255))
-yPos = yPos + CreateToggle(VisualsFrame, "Distance ESP", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Distance Color", yPos, Color3.fromRGB(255, 255, 200))
-yPos = yPos + CreateToggle(VisualsFrame, "Weapon ESP", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Weapon Color", yPos, Color3.fromRGB(255, 100, 100))
-yPos = yPos + CreateToggle(VisualsFrame, "Direction Indicator", yPos)
-yPos, _, _ = CreateColorPicker(VisualsFrame, "Direction Color", yPos, Color3.fromRGB(100, 200, 255))
 
+-- ESP для ролей
+yPos = yPos + CreateToggle(VisualsFrame, "ESP Murderer", yPos)
+yPos = yPos + CreateToggle(VisualsFrame, "ESP Sheriff", yPos)
+yPos = yPos + CreateToggle(VisualsFrame, "ESP Hero", yPos)
+yPos = yPos + CreateToggle(VisualsFrame, "ESP Innocent", yPos)
+
+-- Остальные визуалы
+yPos = yPos + CreateToggle(VisualsFrame, "ESP Players", yPos)
+yPos = yPos + CreateToggle(VisualsFrame, "ESP Items", yPos)
+yPos = yPos + CreateSlider(VisualsFrame, "ESP Distance", yPos, 0, 500, 100)
+yPos = yPos + CreateColorPicker(VisualsFrame, "ESP Color", yPos)
+yPos = yPos + CreateToggle(VisualsFrame, "Chams", yPos)
+yPos = yPos + CreateSlider(VisualsFrame, "FOV Size", yPos, 50, 200, 90)
+
+-- Обновление canvas size для Visuals
 ContentFrame.CanvasSize = UDim2.new(0, 0, 0, yPos + 10)
 
 -- ==================== COMBAT СТРАНИЦА ====================
-local combatYPos = 10
-combatYPos = combatYPos + CreateToggle(CombatFrame, "Silent Aim", combatYPos)
-combatYPos = combatYPos + CreateToggle(CombatFrame, "Aimbot", combatYPos)
-combatYPos = combatYPos + CreateSlider(CombatFrame, "Aimbot FOV", combatYPos, 10, 180, 60)
-combatYPos = combatYPos + CreateSlider(CombatFrame, "Smoothness", combatYPos, 1, 20, 5)
-combatYPos = combatYPos + CreateInput(CombatFrame, "Hit Chance (%)", combatYPos)
-combatYPos = combatYPos + CreateToggle(CombatFrame, "Auto Shoot", combatYPos)
-combatYPos, _, _ = CreateColorPicker(CombatFrame, "Aimbot Color", combatYPos, Color3.fromRGB(255, 0, 0))
-combatYPos = combatYPos + CreateToggle(CombatFrame, "Lock On", combatYPos)
-combatYPos, _, _ = CreateColorPicker(CombatFrame, "Lock On Color", combatYPos, Color3.fromRGB(255, 255, 0))
-combatYPos = combatYPos + CreateToggle(CombatFrame, "Crosshair", combatYPos)
-combatYPos, _, _ = CreateColorPicker(CombatFrame, "Crosshair Color", combatYPos, Color3.fromRGB(0, 255, 0))
+local CombatFrame = Instance.new("Frame")
+CombatFrame.Name = "CombatFrame"
+CombatFrame.Parent = ContentFrame
+CombatFrame.BackgroundTransparency = 1
+CombatFrame.Size = UDim2.new(1, 0, 1, 0)
+CombatFrame.Visible = false
+CombatFrame.ZIndex = 102
 
--- ==================== RAGE СТРАНИЦА ====================
-local rageYPos = 10
-rageYPos = rageYPos + CreateToggle(RageFrame, "Rage Mode", rageYPos)
-rageYPos = rageYPos + CreateToggle(RageFrame, "Auto Parry", rageYPos)
-rageYPos = rageYPos + CreateSlider(RageFrame, "Parry Distance", rageYPos, 5, 50, 15)
-rageYPos, _, _ = CreateColorPicker(RageFrame, "Parry Color", rageYPos, Color3.fromRGB(0, 200, 255))
-rageYPos = rageYPos + CreateToggle(RageFrame, "Kill Aura", rageYPos)
-rageYPos = rageYPos + CreateSlider(RageFrame, "Kill Aura Range", rageYPos, 5, 30, 10)
-rageYPos, _, _ = CreateColorPicker(RageFrame, "Kill Aura Color", rageYPos, Color3.fromRGB(255, 0, 0))
-rageYPos = rageYPos + CreateToggle(RageFrame, "Auto Block", rageYPos)
-rageYPos, _, _ = CreateColorPicker(RageFrame, "Block Color", rageYPos, Color3.fromRGB(0, 150, 255))
-rageYPos = rageYPos + CreateToggle(RageFrame, "Auto Dodge", rageYPos)
-rageYPos, _, _ = CreateColorPicker(RageFrame, "Dodge Color", rageYPos, Color3.fromRGB(255, 200, 0))
-rageYPos = rageYPos + CreateInput(RageFrame, "Target Player", rageYPos)
+yPos = 10
+yPos = yPos + CreateToggle(CombatFrame, "Silent Aim", yPos)
+yPos = yPos + CreateToggle(CombatFrame, "Aimbot", yPos)
+yPos = yPos + CreateSlider(CombatFrame, "Aimbot FOV", yPos, 10, 180, 60)
+yPos = yPos + CreateSlider(CombatFrame, "Smoothness", yPos, 1, 20, 5)
+yPos = yPos + CreateInput(CombatFrame, "Hit Chance (%)", yPos)
+yPos = yPos + CreateToggle(CombatFrame, "Auto Shoot", yPos)
 
--- ==================== MISC СТРАНИЦА ====================
-local miscYPos = 10
-miscYPos = miscYPos + CreateToggle(MiscFrame, "Infinite Jump", miscYPos)
-miscYPos = miscYPos + CreateToggle(MiscFrame, "No Clip", miscYPos)
-miscYPos = miscYPos + CreateSlider(MiscFrame, "WalkSpeed", miscYPos, 16, 100, 16)
-miscYPos = miscYPos + CreateSlider(MiscFrame, "JumpPower", miscYPos, 50, 200, 50)
-miscYPos = miscYPos + CreateToggle(MiscFrame, "Fly", miscYPos)
-miscYPos = miscYPos + CreateInput(MiscFrame, "Fly Speed", miscYPos)
-miscYPos, _, _ = CreateColorPicker(MiscFrame, "Fly Color", miscYPos, Color3.fromRGB(100, 200, 255))
-miscYPos = miscYPos + CreateToggle(MiscFrame, "Teleport", miscYPos)
-miscYPos, _, _ = CreateColorPicker(MiscFrame, "Teleport Color", miscYPos, Color3.fromRGB(200, 0, 255))
+-- ==================== ДОБАВЛЯЕМ GRAB GUN КНОПКУ В COMBAT ====================
+yPos = yPos + 10
 
-local RunService = game:GetService("RunService")
-local lastTime = tick()
-local frameCount = 0
-local fps = 0
+-- Кнопка Grab Gun (как в Home)
+local GrabGunButton = Instance.new("TextButton")
+GrabGunButton.Parent = CombatFrame
+GrabGunButton.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+GrabGunButton.Position = UDim2.new(0.25, 0, 0, yPos)
+GrabGunButton.Size = UDim2.new(0.5, -10, 0, 40)
+GrabGunButton.AnchorPoint = Vector2.new(0.5, 0)
+GrabGunButton.Font = Enum.Font.Code
+GrabGunButton.Text = "🔫 Grab Gun"
+GrabGunButton.TextColor3 = Color3.fromRGB(80, 140, 255)
+GrabGunButton.TextSize = 13
+GrabGunButton.ZIndex = 103
 
-RunService.RenderStepped:Connect(function()
-    frameCount = frameCount + 1
-    local currentTime = tick()
-    
-    if currentTime - lastTime >= 1 then
-        fps = frameCount
-        FPSLabel.Text = "FPS\n" .. tostring(fps)
-        frameCount = 0
-        lastTime = currentTime
-    end
-end)
+local GrabGunCorner = Instance.new("UICorner")
+GrabGunCorner.CornerRadius = UDim.new(0, 6)
+GrabGunCorner.Parent = GrabGunButton
 
-GameLabel.Text = GetGameName()
+local GrabGunStroke = Instance.new("UIStroke")
+GrabGunStroke.Parent = GrabGunButton
+GrabGunStroke.Color = Color3.fromRGB(60, 100, 200)
+GrabGunStroke.Thickness = 1.5
+GrabGunStroke.Transparency = 0.6
 
-local menuOpen = false
-local openAnimation = nil
-local closeAnimation = nil
-
-local TitleButton = Instance.new("TextButton")
-TitleButton.Parent = TitleFrame
-TitleButton.Size = UDim2.new(1, 0, 1, 0)
-TitleButton.BackgroundTransparency = 1
-TitleButton.Text = ""
-TitleButton.ZIndex = 10
-
-local function OpenMenu()
-    if menuOpen then return end
-    menuOpen = true
-    MenuFrame.Visible = true
-    MenuFrame.Size = UDim2.new(0, 0, 0, 0)
-    
-    if closeAnimation then
-        closeAnimation:Cancel()
-    end
-    
-    openAnimation = TweenService:Create(MenuFrame, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-        Size = UDim2.new(0.9, 0, 0.9, 0)
-    })
-    openAnimation:Play()
-    
-    for i, catName in ipairs(categories) do
-        local btn = categoryButtons[catName].button
-        btn.Position = btn.Position - UDim2.new(0, 0, 0, 30)
-        btn.BackgroundTransparency = 1
-        
-        task.wait(0.05)
-        
-        TweenService:Create(btn, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-            Position = btn.Position + UDim2.new(0, 0, 0, 30),
-            BackgroundTransparency = 0
-        }):Play()
-    end
-end
-
-local function CloseMenu()
-    if not menuOpen then return end
-    menuOpen = false
-    
-    if openAnimation then
-        openAnimation:Cancel()
-    end
-    
-    closeAnimation = TweenService:Create(MenuFrame, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.In), {
-        Size = UDim2.new(0, 0, 0, 0)
-    })
-    closeAnimation:Play()
-    
-    task.wait(0.3)
-    MenuFrame.Visible = false
-end
-
-TitleButton.MouseButton1Click:Connect(function()
-    if not menuOpen then
-        OpenMenu()
-    else
-        CloseMenu()
-    end
-end)
-
-CloseButton.MouseButton1Click:Connect(function()
-    CloseMenu()
-end)
-
-CloseButton.MouseEnter:Connect(function()
-    TweenService:Create(CloseStroke, TweenInfo.new(0.2), {
-        Transparency = 0.2,
-        Thickness = 2.5
-    }):Play()
-    TweenService:Create(CloseButton, TweenInfo.new(0.2), {
-        BackgroundColor3 = Color3.fromRGB(255, 60, 60)
-    }):Play()
-end)
-
-CloseButton.MouseLeave:Connect(function()
-    TweenService:Create(CloseStroke, TweenInfo.new(0.2), {
-        Transparency = 0.6,
-        Thickness = 1.5
-    }):Play()
-    TweenService:Create(CloseButton, TweenInfo.new(0.2), {
-        BackgroundColor3 = Color3.fromRGB(25, 25, 30)
-    }):Play()
-end)
-
-local function SwitchCategory(categoryName)
-    if currentCategory == categoryName then return end
-    
-    local oldFrame
-    if currentCategory == "Home" then oldFrame = HomeFrame
-    elseif currentCategory == "Visuals" then oldFrame = VisualsFrame
-    elseif currentCategory == "Combat" then oldFrame = CombatFrame
-    elseif currentCategory == "Rage" then oldFrame = RageFrame
-    elseif currentCategory == "Misc" then oldFrame = MiscFrame
-    end
-    
-    local newFrame
-    if categoryName == "Home" then newFrame = HomeFrame
-    elseif categoryName == "Visuals" then newFrame = VisualsFrame
-    elseif categoryName == "Combat" then newFrame = CombatFrame
-    elseif categoryName == "Rage" then newFrame = RageFrame
-    elseif categoryName == "Misc" then newFrame = MiscFrame
-    end
-    
-    if oldFrame then
-        TweenService:Create(oldFrame, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Position = UDim2.new(-0.1, 0, 0, 0)
-        }):Play()
-        
-        task.wait(0.2)
-        oldFrame.Visible = false
-        oldFrame.Position = UDim2.new(0, 0, 0, 0)
-    end
-    
-    if newFrame then
-        newFrame.Position = UDim2.new(0.1, 0, 0, 0)
-        newFrame.Visible = true
-        
-        TweenService:Create(newFrame, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Position = UDim2.new(0, 0, 0, 0)
-        }):Play()
-    end
-    
-    currentCategory = categoryName
-    
-    for name, data in pairs(categoryButtons) do
-        if name == categoryName then
-            TweenService:Create(data.button, TweenInfo.new(0.2), {
-                TextColor3 = Color3.fromRGB(80, 140, 255),
-                BackgroundColor3 = Color3.fromRGB(30, 30, 38)
-            }):Play()
-            TweenService:Create(data.stroke, TweenInfo.new(0.2), {
-                Transparency = 0.3
-            }):Play()
-        else
-            TweenService:Create(data.button, TweenInfo.new(0.2), {
-                TextColor3 = Color3.fromRGB(100, 100, 120),
-                BackgroundColor3 = Color3.fromRGB(25, 25, 30)
-            }):Play()
-            TweenService:Create(data.stroke, TweenInfo.new(0.2), {
-                Transparency = 0.8
-            }):Play()
-        end
-    end
-end
-
-for name, data in pairs(categoryButtons) do
-    data.button.MouseButton1Click:Connect(function()
-        SwitchCategory(name)
-    end)
-    
-    data.button.MouseEnter:Connect(function()
-        if currentCategory ~= name then
-            TweenService:Create(data.stroke, TweenInfo.new(0.15), {
-                Transparency = 0.5,
-                Thickness = 1.5
-            }):Play()
-        end
-    end)
-    
-    data.button.MouseLeave:Connect(function()
-        if currentCategory ~= name then
-            TweenService:Create(data.stroke, TweenInfo.new(0.15), {
-                Transparency = 0.8,
-                Thickness = 1
-            }):Play()
-        end
-    end)
-end
-
-SwitchCategory("Home")
-
-local function AddHoverEffect(frame, stroke)
-    local button = Instance.new("TextButton")
-    button.Parent = frame
-    button.Size = UDim2.new(1, 0, 1, 0)
-    button.BackgroundTransparency = 1
-    button.Text = ""
-    button.ZIndex = 10
-    
-    button.MouseEnter:Connect(function()
-        TweenService:Create(stroke, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Thickness = 2.5,
-            Transparency = 0.2,
-            Color = Color3.fromRGB(100, 150, 255)
-        }):Play()
-        
-        TweenService:Create(frame, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            BackgroundColor3 = Color3.fromRGB(25, 25, 32)
-        }):Play()
-    end)
-    
-    button.MouseLeave:Connect(function()
-        TweenService:Create(stroke, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Thickness = 1.5,
-            Transparency = 0.6,
-            Color = Color3.fromRGB(60, 100, 200)
-        }):Play()
-        
-        TweenService:Create(frame, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            BackgroundColor3 = Color3.fromRGB(20, 20, 25)
-        }):Play()
-    end)
-end
-
-AddHoverEffect(FPSFrame, FPSStroke)
-AddHoverEffect(GameFrame, GameStroke)
-
-local function AddButtonHover(button, stroke)
+-- Добавляем ховер эффект как у кнопок Home
+local function AddGrabGunHover(button, stroke)
     button.MouseEnter:Connect(function()
         TweenService:Create(stroke, TweenInfo.new(0.15), {
             Thickness = 2.5,
@@ -1201,29 +806,57 @@ local function AddButtonHover(button, stroke)
     
     button.MouseButton1Click:Connect(function()
         TweenService:Create(button, TweenInfo.new(0.1), {
-            Size = UDim2.new(0.4, -14, 0, 40)
+            Size = UDim2.new(0.5, -14, 0, 40)
         }):Play()
         task.wait(0.1)
         TweenService:Create(button, TweenInfo.new(0.1), {
-            Size = UDim2.new(0.4, -10, 0, 40)
+            Size = UDim2.new(0.5, -10, 0, 40)
         }):Play()
-        print("Button clicked:", button.Text)
+        
+        -- Вызов Grab Gun
+        task.spawn(grabGun)
     end)
 end
 
-AddButtonHover(DiscordButton, DiscordStroke)
-AddButtonHover(TelegramButton, TelegramStroke)
+AddGrabGunHover(GrabGunButton, GrabGunStroke)
 
-task.wait(0.3)
-PlayerImage.Size = UDim2.new(0, 0, 0, 0)
-TweenService:Create(PlayerImage, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-    Size = UDim2.new(0, 100, 0, 100)
-}):Play()
+yPos = yPos + 60
 
--- ============================================================
--- ДОБАВЛЯЕМ ESP И GRAB GUN (НЕ ТРОГАЯ ОСТАЛЬНОЙ КОД)
--- ============================================================
+-- ==================== RAGE СТРАНИЦА ====================
+local RageFrame = Instance.new("Frame")
+RageFrame.Name = "RageFrame"
+RageFrame.Parent = ContentFrame
+RageFrame.BackgroundTransparency = 1
+RageFrame.Size = UDim2.new(1, 0, 1, 0)
+RageFrame.Visible = false
+RageFrame.ZIndex = 102
 
+yPos = 10
+yPos = yPos + CreateToggle(RageFrame, "Rage Mode", yPos)
+yPos = yPos + CreateToggle(RageFrame, "Auto Parry", yPos)
+yPos = yPos + CreateSlider(RageFrame, "Parry Distance", yPos, 5, 50, 15)
+yPos = yPos + CreateToggle(RageFrame, "Kill Aura", yPos)
+yPos = yPos + CreateSlider(RageFrame, "Kill Aura Range", yPos, 5, 30, 10)
+yPos = yPos + CreateInput(RageFrame, "Target Player", yPos)
+
+-- ==================== MISC СТРАНИЦА ====================
+local MiscFrame = Instance.new("Frame")
+MiscFrame.Name = "MiscFrame"
+MiscFrame.Parent = ContentFrame
+MiscFrame.BackgroundTransparency = 1
+MiscFrame.Size = UDim2.new(1, 0, 1, 0)
+MiscFrame.Visible = false
+MiscFrame.ZIndex = 102
+
+yPos = 10
+yPos = yPos + CreateToggle(MiscFrame, "Infinite Jump", yPos)
+yPos = yPos + CreateToggle(MiscFrame, "No Clip", yPos)
+yPos = yPos + CreateSlider(MiscFrame, "WalkSpeed", yPos, 16, 100, 16)
+yPos = yPos + CreateSlider(MiscFrame, "JumpPower", yPos, 50, 200, 50)
+yPos = yPos + CreateToggle(MiscFrame, "Fly", yPos)
+yPos = yPos + CreateInput(MiscFrame, "Fly Speed", yPos)
+
+-- ==================== ESP ФУНКЦИИ ====================
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local LocalPlayer = Players.LocalPlayer
@@ -1232,7 +865,6 @@ local roles = {}
 local Murder = nil
 local Sheriff = nil
 local Hero = nil
-local grabbingGun = false
 
 local function applyHighlight(player, color)
     local character = player.Character
@@ -1251,9 +883,6 @@ local function applyHighlight(player, color)
     else
         highlight.FillColor = color
         highlight.OutlineColor = color
-        highlight.FillTransparency = 0.5
-        highlight.OutlineTransparency = 0
-        highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
     end
 end
 
@@ -1384,6 +1013,9 @@ local function updateESP()
     end
 end
 
+-- ==================== GRAB GUN ФУНКЦИЯ ====================
+local grabbingGun = false
+
 local function grabGun()
     if grabbingGun then return end
     if not IsAlive(LocalPlayer) then return end
@@ -1429,84 +1061,7 @@ local function grabGun()
     grabbingGun = false
 end
 
--- Добавляем кнопку Grab Gun в Combat
-local grabGunFrame = Instance.new("Frame")
-grabGunFrame.Parent = CombatFrame
-grabGunFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
-grabGunFrame.Position = UDim2.new(0, 0, 0, 0)
-grabGunFrame.Size = UDim2.new(1, 0, 0, 50)
-grabGunFrame.ZIndex = 103
-
-local grabGunCorner = Instance.new("UICorner")
-grabGunCorner.CornerRadius = UDim.new(0, 8)
-grabGunCorner.Parent = grabGunFrame
-
-local grabGunLabel = Instance.new("TextLabel")
-grabGunLabel.Parent = grabGunFrame
-grabGunLabel.BackgroundTransparency = 1
-grabGunLabel.Position = UDim2.new(0, 15, 0, 0)
-grabGunLabel.Size = UDim2.new(1, -30, 0, 50)
-grabGunLabel.Font = Enum.Font.Code
-grabGunLabel.Text = "🔫 Grab Gun"
-grabGunLabel.TextColor3 = Color3.fromRGB(80, 140, 255)
-grabGunLabel.TextSize = 16
-grabGunLabel.TextXAlignment = Enum.TextXAlignment.Center
-grabGunLabel.ZIndex = 104
-
-local grabGunButton = Instance.new("TextButton")
-grabGunButton.Parent = grabGunFrame
-grabGunButton.Size = UDim2.new(1, 0, 1, 0)
-grabGunButton.BackgroundTransparency = 1
-grabGunButton.Text = ""
-grabGunButton.ZIndex = 105
-
-local grabGunStroke = Instance.new("UIStroke")
-grabGunStroke.Parent = grabGunFrame
-grabGunStroke.Color = Color3.fromRGB(60, 100, 200)
-grabGunStroke.Thickness = 1.5
-grabGunStroke.Transparency = 0.6
-
-grabGunButton.MouseEnter:Connect(function()
-    TweenService:Create(grabGunStroke, TweenInfo.new(0.15), {
-        Thickness = 2.5,
-        Transparency = 0.2,
-        Color = Color3.fromRGB(100, 150, 255)
-    }):Play()
-    TweenService:Create(grabGunFrame, TweenInfo.new(0.15), {
-        BackgroundColor3 = Color3.fromRGB(30, 30, 38)
-    }):Play()
-end)
-
-grabGunButton.MouseLeave:Connect(function()
-    TweenService:Create(grabGunStroke, TweenInfo.new(0.15), {
-        Thickness = 1.5,
-        Transparency = 0.6,
-        Color = Color3.fromRGB(60, 100, 200)
-    }):Play()
-    TweenService:Create(grabGunFrame, TweenInfo.new(0.15), {
-        BackgroundColor3 = Color3.fromRGB(25, 25, 30)
-    }):Play()
-end)
-
-grabGunButton.MouseButton1Click:Connect(function()
-    TweenService:Create(grabGunFrame, TweenInfo.new(0.1), {
-        Size = UDim2.new(1, 0, 0, 45)
-    }):Play()
-    task.wait(0.1)
-    TweenService:Create(grabGunFrame, TweenInfo.new(0.1), {
-        Size = UDim2.new(1, 0, 0, 50)
-    }):Play()
-    task.spawn(grabGun)
-end)
-
--- Добавляем ESP тогглы в Visuals
-local espYPos = 10
-espYPos = espYPos + CreateToggle(VisualsFrame, "ESP Murderer", espYPos)
-espYPos = espYPos + CreateToggle(VisualsFrame, "ESP Sheriff", espYPos)
-espYPos = espYPos + CreateToggle(VisualsFrame, "ESP Hero", espYPos)
-espYPos = espYPos + CreateToggle(VisualsFrame, "ESP Innocent", espYPos)
-
--- Запускаем ESP цикл
+-- ==================== ЗАПУСК ESP ЦИКЛА ====================
 task.spawn(function()
     while true do
         pcall(updateESP)
@@ -1514,16 +1069,294 @@ task.spawn(function()
     end
 end)
 
--- ============================================================
--- ФИНАЛЬНЫЙ ПРИНТ
--- ============================================================
+-- ==================== ФУНКЦИИ ====================
 
-ScreenGui.Destroying:Connect(function()
-    for _, conn in ipairs(connections) do
-        pcall(conn.Disconnect, conn)
+local RunService = game:GetService("RunService")
+local lastTime = tick()
+local frameCount = 0
+local fps = 0
+
+RunService.RenderStepped:Connect(function()
+    frameCount = frameCount + 1
+    local currentTime = tick()
+    
+    if currentTime - lastTime >= 1 then
+        fps = frameCount
+        FPSLabel.Text = "FPS\n" .. tostring(fps)
+        frameCount = 0
+        lastTime = currentTime
     end
-    print("[CANDY ZONE] >> Cleaned up")
 end)
+
+GameLabel.Text = GetGameName()
+
+-- ==================== ОТКРЫТИЕ/ЗАКРЫТИЕ МЕНЮ (АНИМАЦИЯ В ОБЕ СТОРОНЫ) ====================
+local menuOpen = false
+local openAnimation = nil
+local closeAnimation = nil
+
+local TitleButton = Instance.new("TextButton")
+TitleButton.Parent = TitleFrame
+TitleButton.Size = UDim2.new(1, 0, 1, 0)
+TitleButton.BackgroundTransparency = 1
+TitleButton.Text = ""
+TitleButton.ZIndex = 10
+
+local function OpenMenu()
+    if menuOpen then return end
+    menuOpen = true
+    MenuFrame.Visible = true
+    MenuFrame.Size = UDim2.new(0, 0, 0, 0)
+    
+    if closeAnimation then
+        closeAnimation:Cancel()
+    end
+    
+    openAnimation = TweenService:Create(MenuFrame, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Size = UDim2.new(0.9, 0, 0.9, 0)
+    })
+    openAnimation:Play()
+    
+    -- Анимация появления категорий
+    for i, catName in ipairs(categories) do
+        local btn = categoryButtons[catName].button
+        btn.Position = btn.Position - UDim2.new(0, 0, 0, 30)
+        btn.BackgroundTransparency = 1
+        
+        task.wait(0.05)
+        
+        TweenService:Create(btn, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+            Position = btn.Position + UDim2.new(0, 0, 0, 30),
+            BackgroundTransparency = 0
+        }):Play()
+    end
+end
+
+local function CloseMenu()
+    if not menuOpen then return end
+    menuOpen = false
+    
+    if openAnimation then
+        openAnimation:Cancel()
+    end
+    
+    closeAnimation = TweenService:Create(MenuFrame, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.In), {
+        Size = UDim2.new(0, 0, 0, 0)
+    })
+    closeAnimation:Play()
+    
+    task.wait(0.3)
+    MenuFrame.Visible = false
+end
+
+TitleButton.MouseButton1Click:Connect(function()
+    if not menuOpen then
+        OpenMenu()
+    else
+        CloseMenu()
+    end
+end)
+
+CloseButton.MouseButton1Click:Connect(function()
+    CloseMenu()
+end)
+
+CloseButton.MouseEnter:Connect(function()
+    TweenService:Create(CloseStroke, TweenInfo.new(0.2), {
+        Transparency = 0.2,
+        Thickness = 2.5
+    }):Play()
+    TweenService:Create(CloseButton, TweenInfo.new(0.2), {
+        BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+    }):Play()
+end)
+
+CloseButton.MouseLeave:Connect(function()
+    TweenService:Create(CloseStroke, TweenInfo.new(0.2), {
+        Transparency = 0.6,
+        Thickness = 1.5
+    }):Play()
+    TweenService:Create(CloseButton, TweenInfo.new(0.2), {
+        BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    }):Play()
+end)
+
+-- ==================== ПЕРЕКЛЮЧЕНИЕ КАТЕГОРИЙ (АНИМАЦИЯ В ОБЕ СТОРОНЫ) ====================
+local function SwitchCategory(categoryName)
+    if currentCategory == categoryName then return end
+    
+    local oldFrame
+    if currentCategory == "Home" then oldFrame = HomeFrame
+    elseif currentCategory == "Visuals" then oldFrame = VisualsFrame
+    elseif currentCategory == "Combat" then oldFrame = CombatFrame
+    elseif currentCategory == "Rage" then oldFrame = RageFrame
+    elseif currentCategory == "Misc" then oldFrame = MiscFrame
+    end
+    
+    local newFrame
+    if categoryName == "Home" then newFrame = HomeFrame
+    elseif categoryName == "Visuals" then newFrame = VisualsFrame
+    elseif categoryName == "Combat" then newFrame = CombatFrame
+    elseif categoryName == "Rage" then newFrame = RageFrame
+    elseif categoryName == "Misc" then newFrame = MiscFrame
+    end
+    
+    -- Анимация исчезновения старого фрейма
+    if oldFrame then
+        TweenService:Create(oldFrame, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Position = UDim2.new(-0.1, 0, 0, 0)
+        }):Play()
+        
+        task.wait(0.2)
+        oldFrame.Visible = false
+        oldFrame.Position = UDim2.new(0, 0, 0, 0)
+    end
+    
+    -- Анимация появления нового фрейма
+    if newFrame then
+        newFrame.Position = UDim2.new(0.1, 0, 0, 0)
+        newFrame.Visible = true
+        
+        TweenService:Create(newFrame, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Position = UDim2.new(0, 0, 0, 0)
+        }):Play()
+    end
+    
+    currentCategory = categoryName
+    
+    -- Обновить стиль кнопок
+    for name, data in pairs(categoryButtons) do
+        if name == categoryName then
+            TweenService:Create(data.button, TweenInfo.new(0.2), {
+                TextColor3 = Color3.fromRGB(80, 140, 255),
+                BackgroundColor3 = Color3.fromRGB(30, 30, 38)
+            }):Play()
+            TweenService:Create(data.stroke, TweenInfo.new(0.2), {
+                Transparency = 0.3
+            }):Play()
+        else
+            TweenService:Create(data.button, TweenInfo.new(0.2), {
+                TextColor3 = Color3.fromRGB(100, 100, 120),
+                BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+            }):Play()
+            TweenService:Create(data.stroke, TweenInfo.new(0.2), {
+                Transparency = 0.8
+            }):Play()
+        end
+    end
+end
+
+-- Подключение кнопок категорий
+for name, data in pairs(categoryButtons) do
+    data.button.MouseButton1Click:Connect(function()
+        SwitchCategory(name)
+    end)
+    
+    -- Hover эффект для категорий
+    data.button.MouseEnter:Connect(function()
+        if currentCategory ~= name then
+            TweenService:Create(data.stroke, TweenInfo.new(0.15), {
+                Transparency = 0.5,
+                Thickness = 1.5
+            }):Play()
+        end
+    end)
+    
+    data.button.MouseLeave:Connect(function()
+        if currentCategory ~= name then
+            TweenService:Create(data.stroke, TweenInfo.new(0.15), {
+                Transparency = 0.8,
+                Thickness = 1
+            }):Play()
+        end
+    end)
+end
+
+-- Установить Home по умолчанию
+SwitchCategory("Home")
+
+-- ==================== ЭФФЕКТЫ НАВЕДЕНИЯ ====================
+local function AddHoverEffect(frame, stroke)
+    local button = Instance.new("TextButton")
+    button.Parent = frame
+    button.Size = UDim2.new(1, 0, 1, 0)
+    button.BackgroundTransparency = 1
+    button.Text = ""
+    button.ZIndex = 10
+    
+    button.MouseEnter:Connect(function()
+        TweenService:Create(stroke, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Thickness = 2.5,
+            Transparency = 0.2,
+            Color = Color3.fromRGB(100, 150, 255)
+        }):Play()
+        
+        TweenService:Create(frame, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            BackgroundColor3 = Color3.fromRGB(25, 25, 32)
+        }):Play()
+    end)
+    
+    button.MouseLeave:Connect(function()
+        TweenService:Create(stroke, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Thickness = 1.5,
+            Transparency = 0.6,
+            Color = Color3.fromRGB(60, 100, 200)
+        }):Play()
+        
+        TweenService:Create(frame, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+        }):Play()
+    end)
+end
+
+AddHoverEffect(FPSFrame, FPSStroke)
+AddHoverEffect(GameFrame, GameStroke)
+
+-- Эффект для кнопок Home
+local function AddButtonHover(button, stroke)
+    button.MouseEnter:Connect(function()
+        TweenService:Create(stroke, TweenInfo.new(0.15), {
+            Thickness = 2.5,
+            Transparency = 0.2,
+            Color = Color3.fromRGB(100, 150, 255)
+        }):Play()
+        TweenService:Create(button, TweenInfo.new(0.15), {
+            BackgroundColor3 = Color3.fromRGB(30, 30, 38)
+        }):Play()
+    end)
+    
+    button.MouseLeave:Connect(function()
+        TweenService:Create(stroke, TweenInfo.new(0.15), {
+            Thickness = 1.5,
+            Transparency = 0.6,
+            Color = Color3.fromRGB(60, 100, 200)
+        }):Play()
+        TweenService:Create(button, TweenInfo.new(0.15), {
+            BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+        }):Play()
+    end)
+    
+    button.MouseButton1Click:Connect(function()
+        TweenService:Create(button, TweenInfo.new(0.1), {
+            Size = UDim2.new(0.4, -14, 0, 40)
+        }):Play()
+        task.wait(0.1)
+        TweenService:Create(button, TweenInfo.new(0.1), {
+            Size = UDim2.new(0.4, -10, 0, 40)
+        }):Play()
+        print("Button clicked:", button.Text)
+    end)
+end
+
+AddButtonHover(DiscordButton, DiscordStroke)
+AddButtonHover(TelegramButton, TelegramStroke)
+
+-- Анимация появления аватара
+task.wait(0.3)
+PlayerImage.Size = UDim2.new(0, 0, 0, 0)
+TweenService:Create(PlayerImage, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+    Size = UDim2.new(0, 100, 0, 100)
+}):Play()
 
 print("[CANDY ZONE] >> GUI loaded successfully")
 print("[CANDY ZONE] >> Game: " .. GetGameName())
